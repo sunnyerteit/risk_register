@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/28686415/README.md)
 # Risk Register
 
 A self-contained HTML risk register with EMV-based prioritisation, mitigation tracking, and a built-in methodology guide — no server, no dependencies, just open the file.
