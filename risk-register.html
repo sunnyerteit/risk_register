@@ -9,286 +9,927 @@
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#faf9f7;--surface:#fff;--surface2:#f5f4f1;
-  --border:rgba(0,0,0,0.09);--border2:rgba(0,0,0,0.16);
-  --text:#1a1916;--muted:#706e69;--faint:#b0ada7;
-  --accent:#c7601a;--accent-dim:rgba(199,96,26,0.08);
-  --danger:#c0392b;--danger-dim:rgba(192,57,43,0.08);
-  --warn:#b07d1a;--warn-dim:rgba(176,125,26,0.08);
-  --success:#2e7d4f;--success-dim:rgba(46,125,79,0.08);
-  --upside:#5b4fcf;--upside-dim:rgba(91,79,207,0.08);
-  --focus:#a0601a;--focus-dim:rgba(160,96,26,0.10);
-  --serif:'Lora',Georgia,serif;--body:'Source Sans 3',sans-serif;
-  --radius:5px;--radius-lg:9px;
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Design tokens ─────────────────────────────────────────── */
+:root {
+  --bg:          #faf9f7;
+  --surface:     #ffffff;
+  --surface2:    #f5f4f1;
+  --border:      rgba(0,0,0,0.09);
+  --border2:     rgba(0,0,0,0.16);
+  --text:        #1a1916;
+  --muted:       #706e69;
+  --faint:       #b0ada7;
+
+  --accent:      #c7601a;
+  --accent-dim:  rgba(199,96,26,0.08);
+  --danger:      #c0392b;
+  --danger-dim:  rgba(192,57,43,0.08);
+  --warn:        #b07d1a;
+  --warn-dim:    rgba(176,125,26,0.08);
+  --success:     #2e7d4f;
+  --success-dim: rgba(46,125,79,0.08);
+  --upside:      #5b4fcf;
+  --upside-dim:  rgba(91,79,207,0.08);
+  --focus:       #a0601a;
+  --focus-dim:   rgba(160,96,26,0.10);
+
+  --serif: 'Lora', Georgia, serif;
+  --body:  'Source Sans 3', sans-serif;
+  --radius:    5px;
+  --radius-lg: 9px;
+
+  /* Matrix cell dimensions — single source of truth */
+  --mx-cell-w: 80px;
+  --mx-cell-h: 62px;
+  --mx-axis-w: 28px;
+  --mx-gap:    3px;
 }
-body{font-family:var(--body);background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.55}
-.shell{display:flex;min-height:100vh}
-.sidebar{width:220px;min-width:220px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-.sidebar-logo{padding:20px 18px 16px;border-bottom:1px solid var(--border)}
-.logo-wordmark{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:-0.01em}
-.logo-sub{font-size:11px;color:var(--faint);margin-top:1px}
-.sidebar-nav{padding:12px 10px;flex:1;overflow-y:auto}
-.nav-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--faint);padding:0 8px;margin:14px 0 5px}
-.nav-lbl:first-child{margin-top:4px}
-.nav-item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:var(--radius);cursor:pointer;font-size:13px;color:var(--muted);border:none;background:none;width:100%;text-align:left;transition:all .12s;margin-bottom:1px;font-family:var(--body)}
-.nav-item:hover{background:var(--surface2);color:var(--text)}
-.nav-item.active{background:var(--accent-dim);color:var(--accent);font-weight:500}
-.nav-item i{font-size:15px;flex-shrink:0}
-.nav-badge{margin-left:auto;font-size:10px;font-weight:600;padding:1px 6px;border-radius:10px;background:var(--focus-dim);color:var(--focus)}
-.sidebar-footer{padding:13px;border-top:1px solid var(--border)}
-.s-stat{display:flex;justify-content:space-between;padding:3px 4px;font-size:12px}
-.s-stat-l{color:var(--muted)}.s-stat-v{font-weight:500}
-.main{flex:1;display:flex;flex-direction:column;min-width:0}
-.topbar{height:54px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:10px;position:sticky;top:0;z-index:10}
-.topbar-title{font-family:var(--serif);font-size:16px;font-weight:500;flex:1}
-.topbar-actions{display:flex;gap:8px;align-items:center}
-.content{padding:24px;flex:1}
 
-/* BUTTONS */
-.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--radius);font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-family:var(--body);transition:all .12s;white-space:nowrap}
-.btn:hover{background:var(--surface2)}
-.btn i{font-size:15px}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn-primary:hover{background:#b0561a;border-color:#b0561a}
-.btn-danger{color:var(--danger);border-color:rgba(192,57,43,0.25)}
-.btn-danger:hover{background:var(--danger-dim)}
-.btn-sm{padding:5px 10px;font-size:12px}
-.btn-ghost{border-color:transparent;background:transparent}
-.btn-ghost:hover{background:var(--surface2);border-color:var(--border)}
+/* ── Base ───────────────────────────────────────────────────── */
+body {
+  font-family: var(--body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.55;
+}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 2px; }
 
-/* SORT BAR */
-.sort-select{font-family:var(--body);font-size:12px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 10px 5px 12px;color:var(--muted);cursor:pointer;outline:none;transition:border-color .12s}
-.sort-select:focus,.sort-select:hover{border-color:var(--border2);color:var(--text)}
+/* ── Layout shell ───────────────────────────────────────────── */
+.shell { display: flex; min-height: 100vh; }
 
-/* FILTER BAR */
-.filter-bar{display:flex;gap:8px;padding:0 24px 14px;flex-wrap:wrap;align-items:center}
-.filter-chip{font-size:12px;padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-family:var(--body);transition:all .12s}
-.filter-chip:hover{border-color:var(--border2);color:var(--text)}
-.filter-chip.active{border-color:var(--accent);background:var(--accent-dim);color:var(--accent);font-weight:500}
-.filter-search{flex:1;min-width:150px;max-width:220px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:5px 14px;color:var(--text);font-size:13px;font-family:var(--body);outline:none;transition:border-color .12s}
-.filter-search:focus{border-color:var(--accent)}
-.filter-search::placeholder{color:var(--faint)}
+/* ── Sidebar ────────────────────────────────────────────────── */
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.sidebar-logo {
+  padding: 20px 18px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.logo-wordmark {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.logo-sub {
+  font-size: 11px;
+  color: var(--faint);
+  margin-top: 1px;
+}
+.sidebar-nav {
+  padding: 12px 10px;
+  flex: 1;
+  overflow-y: auto;
+}
+.nav-lbl {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+  padding: 0 8px;
+  margin: 14px 0 5px;
+}
+.nav-lbl:first-child { margin-top: 4px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--muted);
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  transition: all .12s;
+  margin-bottom: 1px;
+  font-family: var(--body);
+}
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: var(--accent-dim); color: var(--accent); font-weight: 500; }
+.nav-item i { font-size: 15px; flex-shrink: 0; }
+.nav-badge {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--focus-dim);
+  color: var(--focus);
+}
+.sidebar-footer {
+  padding: 13px;
+  border-top: 1px solid var(--border);
+}
+.s-stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 4px;
+  font-size: 12px;
+}
+.s-stat-l { color: var(--muted); }
+.s-stat-v { font-weight: 500; }
 
-/* RISK CARDS */
-.risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:12px}
-.risk-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:15px 17px;cursor:pointer;transition:all .12s;position:relative}
-.risk-card:hover{border-color:var(--border2);box-shadow:0 2px 12px rgba(0,0,0,0.06);transform:translateY(-1px)}
-.rca{position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 2px 2px 0}
-.rca-threat{background:var(--danger)}.rca-opp{background:var(--upside)}
-.card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px}
-.card-id-row{display:flex;align-items:center;gap:6px}
-.card-id{font-size:11px;color:var(--faint)}
-.type-badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:0.04em}
-.badge-threat{background:var(--danger-dim);color:var(--danger)}
-.badge-opportunity{background:var(--upside-dim);color:var(--upside)}
-.card-title{font-family:var(--serif);font-size:14px;font-weight:500;margin-bottom:4px;line-height:1.35}
-.card-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card-footer{display:flex;align-items:flex-end;gap:10px}
-.prob-wrap{flex:1}
-.prob-label{font-size:10px;color:var(--faint);margin-bottom:3px}
-.prob-track{height:3px;background:rgba(0,0,0,0.07);border-radius:2px;overflow:hidden}
-.prob-fill{height:100%;border-radius:2px}
-.tf{background:var(--danger)}.of{background:var(--upside)}
-.card-emv-wrap{text-align:right;min-width:76px}
-.card-emv-lbl{font-size:10px;color:var(--faint);margin-bottom:1px}
-.card-emv{font-family:var(--serif);font-size:16px;font-weight:600;line-height:1.1}
-.emv-threat{color:var(--danger)}.emv-opp{color:var(--upside)}
-.card-tier-row{display:flex;align-items:center;gap:5px;margin-top:6px}
-.tier-pip{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.tier-lbl{font-size:11px;color:var(--muted)}
-.card-meta-row{display:flex;gap:8px;align-items:center;margin-bottom:7px;flex-wrap:wrap}
-.card-tasks-info{font-size:11px;color:var(--faint);display:flex;align-items:center;gap:3px}
+/* ── Main area ──────────────────────────────────────────────── */
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 
-/* LIST TABLE */
-.risk-table{width:100%;border-collapse:collapse;font-size:13px}
-.risk-table th{text-align:left;padding:7px 8px;color:var(--faint);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid var(--border);white-space:nowrap}
-.risk-table th.sortable{cursor:pointer;user-select:none}
-.risk-table th.sortable:hover{color:var(--text)}
-.risk-table th.sort-active{color:var(--accent)}
-.risk-table td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
-.risk-table tr:hover td{background:var(--surface2);cursor:pointer}
+.topbar {
+  height: 54px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topbar-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  flex: 1;
+}
+.topbar-actions { display: flex; gap: 8px; align-items: center; }
 
-/* STATUS */
-.status-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:2px 9px;border-radius:20px}
-.s-dot{width:5px;height:5px;border-radius:50%}
-.s-open{background:var(--warn-dim);color:var(--warn)}.s-open .s-dot{background:var(--warn)}
-.s-mitigated{background:var(--success-dim);color:var(--success)}.s-mitigated .s-dot{background:var(--success)}
-.s-closed{background:rgba(0,0,0,0.05);color:var(--faint)}.s-closed .s-dot{background:var(--faint)}
+.content { padding: 24px; flex: 1; }
 
-/* EMPTY */
-.empty{text-align:center;padding:52px 20px;color:var(--faint)}
-.empty i{font-size:34px;display:block;margin-bottom:10px}
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--body);
+  transition: all .12s;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--surface2); }
+.btn i { font-size: 15px; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover { background: #b0561a; border-color: #b0561a; }
+.btn-danger { color: var(--danger); border-color: rgba(192,57,43,0.25); }
+.btn-danger:hover { background: var(--danger-dim); }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+.btn-ghost { border-color: transparent; background: transparent; }
+.btn-ghost:hover { background: var(--surface2); border-color: var(--border); }
 
-/* PANEL */
-.panel-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.22);z-index:99;display:none;backdrop-filter:blur(1px)}
-.panel-overlay.show{display:block}
-.detail-panel{position:fixed;top:0;right:0;bottom:0;width:520px;background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s cubic-bezier(.16,1,.3,1);z-index:100;box-shadow:-4px 0 24px rgba(0,0,0,0.06)}
-.detail-panel.open{transform:translateX(0)}
-.panel-head{padding:15px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
-.panel-close{width:28px;height:28px;border-radius:var(--radius);background:none;border:1px solid var(--border);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:all .12s}
-.panel-close:hover{background:var(--surface2)}
-.panel-title-area{flex:1;min-width:0}
-.panel-risk-id{font-size:11px;color:var(--faint)}
-.panel-risk-name{font-family:var(--serif);font-size:16px;font-weight:500;line-height:1.25}
-.panel-body{flex:1;overflow-y:auto;padding:20px}
+/* ── View toggle ────────────────────────────────────────────── */
+.view-toggle {
+  display: flex;
+  gap: 1px;
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 2px;
+  border: 1px solid var(--border);
+}
+.view-btn {
+  border: none;
+  background: none;
+  color: var(--faint);
+  padding: 5px 7px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all .12s;
+}
+.view-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
 
-/* FORM */
-.form-group{margin-bottom:13px}
-label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:5px}
-input[type=text],input[type=number],textarea,select{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:var(--body);font-size:13px;padding:7px 10px;outline:none;transition:border-color .12s}
-input:focus,textarea:focus,select:focus{border-color:var(--accent)}
-textarea{resize:vertical;min-height:66px;line-height:1.5}
-select{cursor:pointer}
-.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.range-row{display:flex;align-items:center;gap:10px}
-.range-row input[type=range]{flex:1;accent-color:var(--accent);cursor:pointer}
+/* ── Sort select ────────────────────────────────────────────── */
+.sort-select {
+  font-family: var(--body);
+  font-size: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 10px 5px 12px;
+  color: var(--muted);
+  cursor: pointer;
+  outline: none;
+  transition: border-color .12s;
+}
+.sort-select:focus, .sort-select:hover { border-color: var(--border2); color: var(--text); }
 
-/* TIER PICKER */
-.tier-picker{display:flex;flex-direction:column;gap:5px;margin-top:4px}
-.tier-option{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:all .12s;background:var(--surface)}
-.tier-option:hover{border-color:var(--border2);background:var(--surface2)}
-.tier-option.selected-threat{border-color:var(--danger);background:var(--danger-dim)}
-.tier-option.selected-opp{border-color:var(--upside);background:var(--upside-dim)}
-.tier-num{font-family:var(--serif);font-size:18px;font-weight:600;min-width:18px;line-height:1}
-.tier-num-threat{color:var(--danger)}.tier-num-opp{color:var(--upside)}
-.tier-info{flex:1}
-.tier-name{font-size:13px;font-weight:500;margin-bottom:1px}
-.tier-range{font-size:11px;color:var(--muted)}
-.tier-desc{font-size:11px;color:var(--faint);margin-top:2px;font-style:italic}
+/* ── Filter bar ─────────────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  padding: 0 24px 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.filter-chip {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--body);
+  transition: all .12s;
+}
+.filter-chip:hover { border-color: var(--border2); color: var(--text); }
+.filter-chip.active {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 500;
+}
+.filter-search {
+  flex: 1;
+  min-width: 150px;
+  max-width: 220px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 14px;
+  color: var(--text);
+  font-size: 13px;
+  font-family: var(--body);
+  outline: none;
+  transition: border-color .12s;
+}
+.filter-search:focus { border-color: var(--accent); }
+.filter-search::placeholder { color: var(--faint); }
 
-/* EMV CARD */
-.emv-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:16px}
-.emv-card-row{display:flex}
-.emv-cell{flex:1;padding:11px 14px;border-right:1px solid var(--border)}
-.emv-cell:last-child{border-right:none}
-.emv-cell-lbl{font-size:11px;color:var(--faint);margin-bottom:2px}
-.emv-cell-val{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.1}
-.emv-cell-sub{font-size:12px;font-weight:500;margin-top:1px}
-.emv-formula{padding:7px 14px;border-top:1px solid var(--border);font-size:11px;color:var(--faint);font-style:italic}
+/* ── Risk cards ─────────────────────────────────────────────── */
+.risk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(288px, 1fr));
+  gap: 12px;
+}
+.risk-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 15px 17px;
+  cursor: pointer;
+  transition: all .12s;
+  position: relative;
+}
+.risk-card:hover {
+  border-color: var(--border2);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  transform: translateY(-1px);
+}
+/* Left-edge colour stripe */
+.rca { position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 0 2px 2px 0; }
+.rca-threat { background: var(--danger); }
+.rca-opp    { background: var(--upside); }
 
-/* SECTION HEAD */
-.sec-head{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--faint);margin-bottom:10px;margin-top:20px;padding-bottom:5px;border-bottom:1px solid var(--border)}
-.sec-head:first-child{margin-top:0}
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 5px; }
+.card-id-row { display: flex; align-items: center; gap: 6px; }
+.card-id { font-size: 11px; color: var(--faint); }
 
-/* TASKS */
-.task-list{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
-.task-row{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius)}
-.task-row:hover{border-color:var(--border2)}
-.task-cb{width:15px;height:15px;border-radius:3px;border:1.5px solid var(--border2);background:none;cursor:pointer;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--success);transition:all .12s}
-.task-cb.done{background:var(--success-dim);border-color:var(--success)}
-.task-text{flex:1;font-size:13px;line-height:1.4}
-.task-text.done{text-decoration:line-through;color:var(--faint)}
-/* Focus pin button on tasks */
-.task-del-btn{background:none;border:none;color:var(--faint);cursor:pointer;font-size:13px;padding:2px;border-radius:3px;transition:color .12s;flex-shrink:0}
-.task-del-btn:hover{color:var(--danger)}
-.add-task-row{display:flex;gap:8px}.add-task-row input{flex:1}
+.type-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.badge-threat     { background: var(--danger-dim); color: var(--danger); }
+.badge-opportunity { background: var(--upside-dim); color: var(--upside); }
 
-/* TASKS TABLE */
-.tasks-table{width:100%;border-collapse:collapse;font-size:13px}
-.tasks-table th{text-align:left;padding:7px 8px;color:var(--faint);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid var(--border)}
-.tasks-table td{padding:8px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
-.tasks-table tr:hover td{background:var(--surface2)}
-.risk-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px;cursor:pointer;white-space:nowrap}
-.risk-tag.thr{background:var(--danger-dim);color:var(--danger)}
-.risk-tag.opp{background:var(--upside-dim);color:var(--upside)}
+.card-title { font-family: var(--serif); font-size: 14px; font-weight: 500; margin-bottom: 4px; line-height: 1.35; }
+.card-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 9px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-footer { display: flex; align-items: flex-end; gap: 10px; }
+.prob-wrap { flex: 1; }
+.prob-label { font-size: 10px; color: var(--faint); margin-bottom: 3px; }
+.prob-track { height: 3px; background: rgba(0,0,0,0.07); border-radius: 2px; overflow: hidden; }
+.prob-fill  { height: 100%; border-radius: 2px; }
+.tf { background: var(--danger); }
+.of { background: var(--upside); }
 
-/* FOCUS LIST — per risk */
-.focus-empty{text-align:center;padding:40px 20px;color:var(--faint)}
-.focus-empty i{font-size:30px;display:block;margin-bottom:8px}
-.focus-risk-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px 18px;margin-bottom:10px;position:relative;transition:border-color .12s}
-.focus-risk-card:hover{border-color:var(--border2);box-shadow:0 2px 8px rgba(0,0,0,0.05)}
-.focus-risk-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
-.focus-risk-title{font-family:var(--serif);font-size:15px;font-weight:500;flex:1;line-height:1.3;cursor:pointer}
-.focus-risk-title:hover{text-decoration:underline}
-.focus-unpin{width:26px;height:26px;border-radius:4px;border:1px solid var(--border);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--focus);transition:all .12s;flex-shrink:0}
-.focus-unpin:hover{background:var(--danger-dim);border-color:rgba(192,57,43,0.25);color:var(--danger)}
-.focus-risk-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.focus-task-mini{display:flex;align-items:flex-start;gap:7px;padding:6px 0;border-top:1px solid var(--border);font-size:12px}
-.focus-no-tasks{font-size:12px;color:var(--faint);font-style:italic;padding-top:6px;border-top:1px solid var(--border)}
+.card-emv-wrap { text-align: right; min-width: 76px; }
+.card-emv-lbl  { font-size: 10px; color: var(--faint); margin-bottom: 1px; }
+.card-emv      { font-family: var(--serif); font-size: 16px; font-weight: 600; line-height: 1.1; }
+.emv-threat    { color: var(--danger); }
+.emv-opp       { color: var(--upside); }
 
-/* Risk pin button (bookmark) on cards and list rows */
-.risk-pin{width:22px;height:22px;border-radius:4px;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--faint);transition:all .12s;flex-shrink:0}
-.risk-pin:hover{color:var(--focus);background:var(--focus-dim)}
-.risk-pin.pinned{color:var(--focus)}
+.card-tier-row { display: flex; align-items: center; gap: 5px; margin-top: 6px; }
+.tier-pip { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.tier-lbl { font-size: 11px; color: var(--muted); }
 
-/* MATRIX */
-.matrix-grid{display:grid;grid-template-columns:24px repeat(5,80px);gap:3px}
-.mx-cell{border-radius:4px;min-height:58px;width:80px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.mx-axis{font-size:9px;color:var(--faint);display:flex;align-items:center;justify-content:center}
-.mx-dots{display:flex;flex-wrap:wrap;gap:3px;padding:4px;justify-content:center;align-items:center}
-.mx-dot{width:10px;height:10px;border-radius:50%;cursor:pointer;transition:transform .1s}
-.mx-dot:hover{transform:scale(1.5)}
-.matrix-section{margin-bottom:28px}
-.matrix-section h3{font-family:var(--serif);font-size:14px;font-weight:500;margin-bottom:10px;color:var(--muted)}
-.mx-xlabel{font-size:8px;color:var(--faint);text-align:center;width:80px;display:flex;align-items:center;justify-content:center}
-.mx-axis-caption{font-size:11px;color:var(--faint);text-align:center;margin-top:5px;padding-left:27px}
+.card-meta-row { display: flex; gap: 8px; align-items: center; margin-bottom: 7px; flex-wrap: wrap; }
+.card-tasks-info { font-size: 11px; color: var(--faint); display: flex; align-items: center; gap: 3px; }
 
-/* MODAL */
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.28);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(2px)}
-.modal-bg.show{display:flex}
-.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);width:100%;max-width:500px;max-height:92vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,0.12)}
-.modal-head{padding:17px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-.modal-head h2{font-family:var(--serif);font-size:16px;font-weight:500}
-.modal-body{padding:20px}
-.modal-foot{padding:13px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+/* ── List / register table ──────────────────────────────────── */
+.risk-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.risk-table th {
+  text-align: left;
+  padding: 7px 8px;
+  color: var(--faint);
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.risk-table th.col-num { text-align: right; }
+.risk-table th.sortable { cursor: pointer; user-select: none; }
+.risk-table th.sortable:hover { color: var(--text); }
+.risk-table th.sort-active { color: var(--accent); }
+.risk-table td { padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.risk-table td.col-num { text-align: right; }
+.risk-table tr:hover td { background: var(--surface2); cursor: pointer; }
 
-.divider{height:1px;background:var(--border);margin:16px 0}
-::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.1);border-radius:2px}
+/* ── Tasks table ────────────────────────────────────────────── */
+.tasks-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tasks-table th {
+  text-align: left;
+  padding: 7px 8px;
+  color: var(--faint);
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border);
+}
+.tasks-table th.col-num { text-align: right; }
+.tasks-table td { padding: 8px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.tasks-table td.col-num { text-align: right; }
+.tasks-table tr:hover td { background: var(--surface2); }
 
-/* VIEW TOGGLE */
-.view-toggle{display:flex;gap:1px;background:var(--bg);border-radius:var(--radius);padding:2px;border:1px solid var(--border)}
-.view-btn{border:none;background:none;color:var(--faint);padding:5px 7px;border-radius:3px;cursor:pointer;font-size:14px;transition:all .12s}
-.view-btn.active{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.risk-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.risk-tag.thr { background: var(--danger-dim); color: var(--danger); }
+.risk-tag.opp { background: var(--upside-dim); color: var(--upside); }
 
-/* GUIDE & SETTINGS */
-.guide-section{margin-bottom:8px}
-.guide-section-title{font-family:var(--serif);font-size:16px;font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:var(--text)}
-.guide-section-title i{font-size:18px;color:var(--accent)}
-.guide-divider{height:1px;background:var(--border);margin:28px 0}
-.guide-prose{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:16px}
-.guide-prose p{margin-bottom:10px}.guide-prose p:last-child{margin-bottom:0}
-.guide-prose ul{padding-left:18px;margin-top:6px}.guide-prose li{margin-bottom:5px}
-.guide-prose strong{color:var(--text);font-weight:600}
-.guide-actions{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:16px}
-.guide-action-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:8px}
-.guide-action-title{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
-.guide-action-title i{font-size:15px}
-.guide-action-desc{font-size:12px;color:var(--muted);line-height:1.5;flex:1}
-.guide-action-desc code{background:var(--surface2);padding:1px 5px;border-radius:3px;font-size:11px}
-.guide-storage-info{font-size:12px;color:var(--faint);margin-top:4px;font-style:italic}
-.guide-topic{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)}
-.guide-topic:last-child{border-bottom:none;padding-bottom:0}
-.guide-topic-head{font-family:var(--serif);font-size:14px;font-weight:500;margin-bottom:8px;color:var(--text)}
-.guide-formula{background:var(--surface2);border-left:3px solid var(--accent);padding:10px 16px;font-size:14px;font-weight:500;color:var(--text);border-radius:0 var(--radius) var(--radius) 0;margin:10px 0;font-family:var(--serif)}
-.guide-example-table{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin:10px 0;font-size:13px}
-.get-row{display:grid;grid-template-columns:2fr 1fr 1.4fr 1fr;padding:8px 14px;border-bottom:1px solid var(--border)}
-.get-row:last-child{border-bottom:none}
-.get-head{background:var(--surface2);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--faint)}
-/* Tier edit table */
-.tier-edit-table{width:100%;border-collapse:collapse;font-size:13px}
-.tier-edit-table th{text-align:left;padding:7px 10px;color:var(--faint);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid var(--border);white-space:nowrap}
-.tier-edit-table td{padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
-.tier-edit-table tr:last-child td{border-bottom:none}
-.tier-edit-table input[type=number]{width:100px;padding:5px 8px;font-size:13px}
-.tier-midpoint{font-weight:600;font-size:13px;font-family:var(--serif)}
-/* Guide tier preview table */
-.guide-tier-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
-.guide-tier-table th{text-align:left;padding:7px 10px;color:var(--faint);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid var(--border)}
-.guide-tier-table td{padding:8px 10px;border-bottom:1px solid var(--border)}
-.guide-tier-table tr:last-child td{border-bottom:none}
+/* ── Status badges ──────────────────────────────────────────── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 20px;
+}
+.s-dot { width: 5px; height: 5px; border-radius: 50%; }
+.s-open      { background: var(--warn-dim);    color: var(--warn);    }
+.s-open      .s-dot { background: var(--warn); }
+.s-mitigated { background: var(--success-dim); color: var(--success); }
+.s-mitigated .s-dot { background: var(--success); }
+.s-closed    { background: rgba(0,0,0,0.05);   color: var(--faint);   }
+.s-closed    .s-dot { background: var(--faint); }
+
+/* ── Empty state ────────────────────────────────────────────── */
+.empty { text-align: center; padding: 52px 20px; color: var(--faint); }
+.empty i { font-size: 34px; display: block; margin-bottom: 10px; }
+
+/* ── Detail panel ───────────────────────────────────────────── */
+.panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.22);
+  z-index: 99;
+  display: none;
+  backdrop-filter: blur(1px);
+}
+.panel-overlay.show { display: block; }
+.detail-panel {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: 520px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform .22s cubic-bezier(.16,1,.3,1);
+  z-index: 100;
+  box-shadow: -4px 0 24px rgba(0,0,0,0.06);
+}
+.detail-panel.open { transform: translateX(0); }
+.panel-head {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.panel-close {
+  width: 28px; height: 28px;
+  border-radius: var(--radius);
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: all .12s;
+}
+.panel-close:hover { background: var(--surface2); }
+.panel-title-area { flex: 1; min-width: 0; }
+.panel-risk-id   { font-size: 11px; color: var(--faint); }
+.panel-risk-name { font-family: var(--serif); font-size: 16px; font-weight: 500; line-height: 1.25; }
+.panel-body { flex: 1; overflow-y: auto; padding: 20px; }
+
+/* ── Forms ──────────────────────────────────────────────────── */
+.form-group { margin-bottom: 13px; }
+label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 5px; }
+input[type=text], input[type=number], textarea, select {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 13px;
+  padding: 7px 10px;
+  outline: none;
+  transition: border-color .12s;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+textarea { resize: vertical; min-height: 66px; line-height: 1.5; }
+select { cursor: pointer; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.range-row { display: flex; align-items: center; gap: 10px; }
+.range-row input[type=range] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+
+/* ── Tier picker ────────────────────────────────────────────── */
+.tier-picker { display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
+.tier-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all .12s;
+  background: var(--surface);
+}
+.tier-option:hover { border-color: var(--border2); background: var(--surface2); }
+.tier-option.selected-threat { border-color: var(--danger); background: var(--danger-dim); }
+.tier-option.selected-opp    { border-color: var(--upside); background: var(--upside-dim); }
+.tier-num { font-family: var(--serif); font-size: 18px; font-weight: 600; min-width: 18px; line-height: 1; }
+.tier-num-threat { color: var(--danger); }
+.tier-num-opp    { color: var(--upside); }
+.tier-info { flex: 1; }
+.tier-name { font-size: 13px; font-weight: 500; margin-bottom: 1px; }
+.tier-range { font-size: 11px; color: var(--muted); }
+.tier-desc  { font-size: 11px; color: var(--faint); margin-top: 2px; font-style: italic; }
+
+/* ── EMV summary card (in panel) ────────────────────────────── */
+.emv-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.emv-card-row { display: flex; }
+.emv-cell { flex: 1; padding: 11px 14px; border-right: 1px solid var(--border); }
+.emv-cell:last-child { border-right: none; }
+.emv-cell-lbl { font-size: 11px; color: var(--faint); margin-bottom: 2px; }
+.emv-cell-val { font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.1; }
+.emv-cell-sub { font-size: 12px; font-weight: 500; margin-top: 1px; }
+.emv-formula  { padding: 7px 14px; border-top: 1px solid var(--border); font-size: 11px; color: var(--faint); font-style: italic; }
+
+/* ── Panel section headers ──────────────────────────────────── */
+.sec-head {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+  margin-bottom: 10px;
+  margin-top: 20px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+.sec-head:first-child { margin-top: 0; }
+
+/* ── Mitigation tasks ───────────────────────────────────────── */
+.task-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.task-row:hover { border-color: var(--border2); }
+.task-cb {
+  width: 15px; height: 15px;
+  border-radius: 3px;
+  border: 1.5px solid var(--border2);
+  background: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  color: var(--success);
+  transition: all .12s;
+}
+.task-cb.done { background: var(--success-dim); border-color: var(--success); }
+.task-text { flex: 1; font-size: 13px; line-height: 1.4; }
+.task-text.done { text-decoration: line-through; color: var(--faint); }
+.task-del-btn {
+  background: none;
+  border: none;
+  color: var(--faint);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px;
+  border-radius: 3px;
+  transition: color .12s;
+  flex-shrink: 0;
+}
+.task-del-btn:hover { color: var(--danger); }
+.add-task-row { display: flex; gap: 8px; }
+.add-task-row input { flex: 1; }
+
+/* ── Focus list ─────────────────────────────────────────────── */
+.focus-empty { text-align: center; padding: 40px 20px; color: var(--faint); }
+.focus-empty i { font-size: 30px; display: block; margin-bottom: 8px; }
+.focus-risk-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  position: relative;
+  transition: border-color .12s;
+}
+.focus-risk-card:hover { border-color: var(--border2); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.focus-risk-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.focus-risk-title {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+  flex: 1;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.focus-risk-title:hover { text-decoration: underline; }
+.focus-unpin {
+  width: 26px; height: 26px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  color: var(--focus);
+  transition: all .12s;
+  flex-shrink: 0;
+}
+.focus-unpin:hover { background: var(--danger-dim); border-color: rgba(192,57,43,0.25); color: var(--danger); }
+.focus-risk-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.focus-task-mini {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+.focus-no-tasks { font-size: 12px; color: var(--faint); font-style: italic; padding-top: 6px; border-top: 1px solid var(--border); }
+
+/* ── Focus / bookmark pin button ────────────────────────────── */
+.risk-pin {
+  width: 22px; height: 22px;
+  border-radius: 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  color: var(--faint);
+  transition: all .12s;
+  flex-shrink: 0;
+}
+.risk-pin:hover  { color: var(--focus); background: var(--focus-dim); }
+.risk-pin.pinned { color: var(--focus); }
+
+/* ── Risk matrix ────────────────────────────────────────────── */
+/*
+ * Both .matrix-wrap and .mx-xlabel-row share identical
+ * grid-template-columns inside a common block container (.matrix-outer).
+ * Using display:grid (not inline-grid) on the outer container means
+ * both child grids are block-level and naturally stretch to the same
+ * width — guaranteeing the x-axis labels align with the cells above.
+ */
+.matrix-outer {
+  display: inline-block;  /* shrink-wrap to the grid width */
+}
+
+/* The cell grid: 5 rows of impact (5→1), first column is the y-axis label */
+.matrix-wrap {
+  display: grid;
+  grid-template-columns: var(--mx-axis-w) repeat(5, var(--mx-cell-w));
+  grid-template-rows: repeat(5, var(--mx-cell-h));
+  gap: var(--mx-gap);
+}
+
+/* X-axis label row — must match matrix-wrap columns exactly */
+.mx-xlabel-row {
+  display: grid;
+  grid-template-columns: var(--mx-axis-w) repeat(5, var(--mx-cell-w));
+  gap: var(--mx-gap);
+  margin-top: 4px;
+}
+
+.mx-axis-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 6px;
+  font-size: 10px;
+  color: var(--faint);
+  font-weight: 500;
+}
+.mx-cell {
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* width/height are fully controlled by the grid track sizes */
+}
+.mx-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 4px;
+  justify-content: center;
+  align-items: center;
+}
+.mx-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform .1s;
+}
+.mx-dot:hover { transform: scale(1.5); }
+.mx-xlabel {
+  font-size: 9px;
+  color: var(--faint);
+  text-align: center;
+}
+.mx-axis-caption {
+  font-size: 11px;
+  color: var(--faint);
+  text-align: center;
+  margin-top: 5px;
+  /* indent to align with the cell columns, skipping the y-axis column */
+  padding-left: calc(var(--mx-axis-w) + var(--mx-gap));
+}
+.matrix-section { margin-bottom: 28px; }
+.matrix-section h3 {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+/* ── Modal ──────────────────────────────────────────────────── */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.28);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(2px);
+}
+.modal-bg.show { display: flex; }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 500px;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+}
+.modal-head {
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-head h2 { font-family: var(--serif); font-size: 16px; font-weight: 500; }
+.modal-body { padding: 20px; }
+.modal-foot {
+  padding: 13px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ── Divider ────────────────────────────────────────────────── */
+.divider { height: 1px; background: var(--border); margin: 16px 0; }
+
+/* ── Guide & Settings page ──────────────────────────────────── */
+.guide-section         { margin-bottom: 8px; }
+.guide-section-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+.guide-section-title i { font-size: 18px; color: var(--accent); }
+.guide-divider         { height: 1px; background: var(--border); margin: 28px 0; }
+.guide-prose {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.guide-prose p             { margin-bottom: 10px; }
+.guide-prose p:last-child  { margin-bottom: 0; }
+.guide-prose ul            { padding-left: 18px; margin-top: 6px; }
+.guide-prose li            { margin-bottom: 5px; }
+.guide-prose strong        { color: var(--text); font-weight: 600; }
+.guide-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.guide-action-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.guide-action-title { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.guide-action-title i { font-size: 15px; }
+.guide-action-desc  { font-size: 12px; color: var(--muted); line-height: 1.5; flex: 1; }
+.guide-action-desc code { background: var(--surface2); padding: 1px 5px; border-radius: 3px; font-size: 11px; }
+.guide-storage-info { font-size: 12px; color: var(--faint); margin-top: 4px; font-style: italic; }
+.guide-topic {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.guide-topic:last-child    { border-bottom: none; padding-bottom: 0; }
+.guide-topic-head { font-family: var(--serif); font-size: 14px; font-weight: 500; margin-bottom: 8px; color: var(--text); }
+.guide-formula {
+  background: var(--surface2);
+  border-left: 3px solid var(--accent);
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 10px 0;
+  font-family: var(--serif);
+}
+.guide-example-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.get-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.4fr 1fr;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.get-row:last-child { border-bottom: none; }
+.get-head {
+  background: var(--surface2);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+}
+
+/* Guide — tier display table */
+.guide-tier-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+.guide-tier-table th {
+  text-align: left;
+  padding: 7px 10px;
+  color: var(--faint);
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border);
+}
+.guide-tier-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+.guide-tier-table tr:last-child td { border-bottom: none; }
+
+/* Guide — tier edit table */
+.tier-edit-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tier-edit-table th {
+  text-align: left;
+  padding: 7px 10px;
+  color: var(--faint);
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.tier-edit-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.tier-edit-table tr:last-child td { border-bottom: none; }
+.tier-edit-table input[type=number] { width: 100px; padding: 5px 8px; font-size: 13px; }
+.tier-midpoint { font-weight: 600; font-size: 13px; font-family: var(--serif); }
+
 /* Currency chips */
-.currency-chip{font-size:13px;padding:5px 14px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-family:var(--body);transition:all .12s}
-.currency-chip:hover{border-color:var(--border2);color:var(--text)}
-.currency-chip.active{border-color:var(--accent);background:var(--accent-dim);color:var(--accent);font-weight:500}
+.currency-chip {
+  font-size: 13px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  font-family: var(--body);
+  transition: all .12s;
+}
+.currency-chip:hover { border-color: var(--border2); color: var(--text); }
+.currency-chip.active {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 500;
+}
 </style>
 </head>
 <body>
 <div class="shell">
 
-<!-- SIDEBAR -->
+<!-- ── Sidebar ───────────────────────────────────────────────── -->
 <aside class="sidebar">
   <div class="sidebar-logo">
     <div class="logo-wordmark">Risk Register</div>
@@ -317,118 +958,83 @@ select{cursor:pointer}
   <div class="sidebar-footer" id="sidebar-stats"></div>
 </aside>
 
-<!-- MAIN -->
+<!-- ── Main ──────────────────────────────────────────────────── -->
 <div class="main">
   <header class="topbar">
     <span class="topbar-title" id="topbar-title">Risk Register</span>
     <div class="topbar-actions">
       <div class="view-toggle" id="vt">
-        <button class="view-btn active" id="vbtn-cards" onclick="setCardView('cards')" title="Cards"><i class="ti ti-layout-grid"></i></button>
-        <button class="view-btn" id="vbtn-list" onclick="setCardView('list')" title="List"><i class="ti ti-list"></i></button>
+        <button class="view-btn active" id="vbtn-cards" onclick="setCardView('cards')" title="Cards">
+          <i class="ti ti-layout-grid"></i>
+        </button>
+        <button class="view-btn" id="vbtn-list" onclick="setCardView('list')" title="List">
+          <i class="ti ti-list"></i>
+        </button>
       </div>
-      <!-- SORT CONTROL (register only) -->
-      <select class="sort-select" id="sort-select" onchange="currentSort=this.value;renderRegister()" title="Sort by">
+      <select class="sort-select" id="sort-select" onchange="currentSort=this.value; renderRegister()" title="Sort by">
         <option value="emv">↓ Sort: EMV</option>
         <option value="prob">↓ Sort: Probability</option>
         <option value="alpha">Sort: A–Z</option>
         <option value="type">Sort: Type</option>
       </select>
-      <button class="btn btn-primary" onclick="openAddModal()"><i class="ti ti-plus"></i>Add risk</button>
+      <button class="btn btn-primary" onclick="openAddModal()">
+        <i class="ti ti-plus"></i>Add risk
+      </button>
     </div>
   </header>
 
-  <!-- REGISTER -->
+  <!-- Register view -->
   <div id="view-register">
     <div class="filter-bar">
       <input class="filter-search" type="text" placeholder="⌕  Search risks…" id="search-input" oninput="renderRegister()">
-      <button class="filter-chip active" onclick="setFilter('all',this)">All</button>
-      <button class="filter-chip" onclick="setFilter('threat',this)">⚠ Threats</button>
-      <button class="filter-chip" onclick="setFilter('opportunity',this)">◆ Opportunities</button>
-      <button class="filter-chip" onclick="setFilter('open',this)">● Open</button>
-      <button class="filter-chip" onclick="setFilter('mitigated',this)">✓ Mitigated</button>
+      <button class="filter-chip active" onclick="setFilter('all', this)">All</button>
+      <button class="filter-chip" onclick="setFilter('threat', this)">⚠ Threats</button>
+      <button class="filter-chip" onclick="setFilter('opportunity', this)">◆ Opportunities</button>
+      <button class="filter-chip" onclick="setFilter('open', this)">● Open</button>
+      <button class="filter-chip" onclick="setFilter('mitigated', this)">✓ Mitigated</button>
     </div>
     <div class="content" id="register-content"></div>
   </div>
 
-  <!-- FOCUS LIST -->
+  <!-- Focus list view -->
   <div id="view-focus" style="display:none">
     <div class="content" id="focus-content"></div>
   </div>
 
-  <!-- ALL TASKS -->
+  <!-- All tasks view -->
   <div id="view-tasks" style="display:none">
     <div class="filter-bar">
       <input class="filter-search" type="text" placeholder="⌕  Search tasks…" id="task-search" oninput="renderTasksView()">
-      <button class="filter-chip active" onclick="setTF('all',this)">All</button>
-      <button class="filter-chip" onclick="setTF('open',this)">Open</button>
-      <button class="filter-chip" onclick="setTF('done',this)">Done</button>
-      <button class="filter-chip" onclick="setTF('threat',this)">⚠ Threats only</button>
-      <button class="filter-chip" onclick="setTF('opp',this)">◆ Opportunities only</button>
+      <button class="filter-chip active" onclick="setTF('all', this)">All</button>
+      <button class="filter-chip" onclick="setTF('open', this)">Open</button>
+      <button class="filter-chip" onclick="setTF('done', this)">Done</button>
+      <button class="filter-chip" onclick="setTF('threat', this)">⚠ Threats only</button>
+      <button class="filter-chip" onclick="setTF('opp', this)">◆ Opportunities only</button>
     </div>
     <div class="content" id="tasks-content"></div>
   </div>
 
-  <!-- MATRIX -->
-  <div id="view-matrix" style="display:none;padding:24px">
+  <!-- Matrix view -->
+  <div id="view-matrix" style="display:none; padding:24px">
     <div class="matrix-section">
       <h3>⚠ Threats — probability × consequence</h3>
-      <div style="display:inline-flex;gap:6px;align-items:flex-start">
-        <div style="display:flex;flex-direction:column;justify-content:space-between;height:330px;padding:4px 0;align-items:flex-end;padding-right:2px">
-          <span style="font-size:9px;color:var(--faint)">5</span>
-          <span style="font-size:9px;color:var(--faint)">4</span>
-          <span style="font-size:9px;color:var(--faint)">3</span>
-          <span style="font-size:9px;color:var(--faint)">2</span>
-          <span style="font-size:9px;color:var(--faint)">1</span>
-        </div>
-        <div style="display:inline-block">
-          <div class="matrix-grid" id="matrix-threats"></div>
-          <div class="matrix-grid" style="margin-top:3px">
-            <div></div>
-            <div class="mx-xlabel">1–20%</div>
-            <div class="mx-xlabel">21–40%</div>
-            <div class="mx-xlabel">41–60%</div>
-            <div class="mx-xlabel">61–80%</div>
-            <div class="mx-xlabel">81–100%</div>
-          </div>
-          <div class="mx-axis-caption">Probability →</div>
-        </div>
-      </div>
+      <div id="matrix-threats-container"></div>
     </div>
     <div class="divider"></div>
     <div class="matrix-section">
       <h3>◆ Opportunities — probability × upside</h3>
-      <div style="display:inline-flex;gap:6px;align-items:flex-start">
-        <div style="display:flex;flex-direction:column;justify-content:space-between;height:330px;padding:4px 0;align-items:flex-end;padding-right:2px">
-          <span style="font-size:9px;color:var(--faint)">5</span>
-          <span style="font-size:9px;color:var(--faint)">4</span>
-          <span style="font-size:9px;color:var(--faint)">3</span>
-          <span style="font-size:9px;color:var(--faint)">2</span>
-          <span style="font-size:9px;color:var(--faint)">1</span>
-        </div>
-        <div style="display:inline-block">
-          <div class="matrix-grid" id="matrix-opps"></div>
-          <div class="matrix-grid" style="margin-top:3px">
-            <div></div>
-            <div class="mx-xlabel">1–20%</div>
-            <div class="mx-xlabel">21–40%</div>
-            <div class="mx-xlabel">41–60%</div>
-            <div class="mx-xlabel">61–80%</div>
-            <div class="mx-xlabel">81–100%</div>
-          </div>
-          <div class="mx-axis-caption">Probability →</div>
-        </div>
-      </div>
+      <div id="matrix-opps-container"></div>
     </div>
-  </div><!-- end view-matrix -->
+  </div>
 
-  <!-- GUIDE & SETTINGS -->
+  <!-- Guide & Settings view -->
   <div id="view-guide" style="display:none">
     <div class="content" style="max-width:780px">
 
       <div class="guide-section">
         <div class="guide-section-title"><i class="ti ti-database"></i> Data &amp; storage</div>
         <div class="guide-prose">
-          <p>Your data is saved automatically in your browser's <strong>local storage</strong> every time you make a change — no manual save needed. Local storage is a small built-in database inside the browser. It persists between sessions as long as you:</p>
+          <p>Your data is saved automatically in your browser's <strong>local storage</strong> every time you make a change — no manual save needed. Local storage persists between sessions as long as you:</p>
           <ul>
             <li>Keep this HTML file in the <strong>same folder</strong> on your computer</li>
             <li>Open it in the <strong>same browser</strong> (Chrome data is invisible to Firefox, and vice versa)</li>
@@ -464,15 +1070,15 @@ select{cursor:pointer}
         <div class="guide-prose">
           <p>Choose your currency symbol and set the monetary boundaries for each consequence level. The <strong>midpoint</strong> of each range is used in EMV calculations and is auto-calculated from the bounds you enter. Changes apply instantly across the entire register.</p>
         </div>
-        <div class="form-group" style="max-width:400px;margin-bottom:20px">
+        <div class="form-group" style="max-width:400px; margin-bottom:20px">
           <label>Currency symbol</label>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px" id="currency-chips"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px" id="currency-chips"></div>
           <input type="text" id="custom-currency" placeholder="Custom symbol (e.g. NOK, CHF, £)…" style="max-width:220px" oninput="setCurrencyCustom(this.value)">
         </div>
         <div style="overflow-x:auto">
           <table class="tier-edit-table" id="tier-edit-table"></table>
         </div>
-        <p style="margin-top:8px;font-size:12px;color:var(--faint)">* Midpoint = (lower + upper) ÷ 2. For level 5 the upper bound is the midpoint.</p>
+        <p style="margin-top:8px; font-size:12px; color:var(--faint)">* Midpoint = (lower + upper) ÷ 2. For level 5 the upper bound is the midpoint.</p>
       </div>
 
       <div class="guide-divider"></div>
@@ -541,7 +1147,7 @@ select{cursor:pointer}
 </div><!-- end main -->
 </div><!-- end shell -->
 
-<!-- PANEL OVERLAY + PANEL -->
+<!-- ── Detail panel ───────────────────────────────────────────── -->
 <div class="panel-overlay" id="panel-overlay" onclick="closePanel()"></div>
 <aside class="detail-panel" id="detail-panel">
   <div class="panel-head">
@@ -550,13 +1156,14 @@ select{cursor:pointer}
       <div class="panel-risk-id" id="p-id"></div>
       <div class="panel-risk-name" id="p-name"></div>
     </div>
-    <button id="panel-focus-btn" class="risk-pin" onclick="toggleRiskFocusPanel()" title="Add to focus list" style="font-size:16px;width:28px;height:28px;border:1px solid var(--border);border-radius:var(--radius)">☆</button>
+    <button id="panel-focus-btn" class="risk-pin" onclick="toggleRiskFocusPanel()" title="Add to focus list"
+      style="font-size:16px; width:28px; height:28px; border:1px solid var(--border); border-radius:var(--radius)">☆</button>
     <button class="btn btn-sm btn-danger" onclick="deleteRisk()"><i class="ti ti-trash"></i></button>
   </div>
   <div class="panel-body" id="panel-body"></div>
 </aside>
 
-<!-- ADD MODAL -->
+<!-- ── Add risk modal ─────────────────────────────────────────── -->
 <div class="modal-bg" id="add-modal">
   <div class="modal">
     <div class="modal-head">
@@ -596,17 +1203,17 @@ select{cursor:pointer}
         <textarea id="m-desc" placeholder="Describe the risk and its context…"></textarea>
       </div>
       <div class="form-group">
-        <label>Probability — <span id="m-prob-val" style="color:var(--accent);font-weight:600">50%</span></label>
+        <label>Probability — <span id="m-prob-val" style="color:var(--accent); font-weight:600">50%</span></label>
         <div class="range-row">
           <input type="range" min="1" max="100" value="50" step="1" id="m-prob"
-            oninput="document.getElementById('m-prob-val').textContent=this.value+'%';updateModalEMV()">
+            oninput="document.getElementById('m-prob-val').textContent = this.value + '%'; updateModalEMV()">
         </div>
       </div>
       <div class="form-group">
         <label id="m-tier-label">Consequence level</label>
         <div class="tier-picker" id="m-tier-picker"></div>
       </div>
-      <div id="m-emv-preview" style="margin:10px 0 4px;padding:10px 14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);font-size:13px;color:var(--muted)">
+      <div id="m-emv-preview" style="margin:10px 0 4px; padding:10px 14px; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); font-size:13px; color:var(--muted)">
         Select a level to see expected monetary value
       </div>
       <div class="row-2" style="margin-top:12px">
@@ -632,444 +1239,765 @@ select{cursor:pointer}
 </div>
 
 <script>
-// ── SETTINGS ──────────────────────────────────────────────────────────────
-const SETTINGS_KEY='riskboard_settings_v1';
-const DEFAULT_TIERS=[
-  {level:1,name:'Negligible', lo:0,      hi:50000,   desc:'Minor inconvenience, easily absorbed'},
-  {level:2,name:'Minor',      lo:50000,  hi:200000,  desc:'Noticeable impact, manageable within contingency'},
-  {level:3,name:'Moderate',   lo:200000, hi:750000,  desc:'Significant cost or schedule disruption'},
-  {level:4,name:'Major',      lo:750000, hi:2000000, desc:'Serious impact requiring escalation'},
-  {level:5,name:'Critical',   lo:2000000,hi:5000000, desc:'Project-threatening, executive attention needed'},
+'use strict';
+
+// ═══════════════════════════════════════════════════════════
+// SETTINGS & CONFIGURATION
+// ═══════════════════════════════════════════════════════════
+
+const SETTINGS_KEY = 'riskboard_settings_v1';
+const DATA_KEY     = 'riskboard_v5';
+
+const DEFAULT_TIERS = [
+  { level: 1, name: 'Negligible', lo: 0,       hi: 50000,   desc: 'Minor inconvenience, easily absorbed' },
+  { level: 2, name: 'Minor',      lo: 50000,   hi: 200000,  desc: 'Noticeable impact, manageable within contingency' },
+  { level: 3, name: 'Moderate',   lo: 200000,  hi: 750000,  desc: 'Significant cost or schedule disruption' },
+  { level: 4, name: 'Major',      lo: 750000,  hi: 2000000, desc: 'Serious impact requiring escalation' },
+  { level: 5, name: 'Critical',   lo: 2000000, hi: 5000000, desc: 'Project-threatening, executive attention needed' },
 ];
-const CURRENCIES=[{sym:'$',label:'USD $'},{sym:'€',label:'EUR €'},{sym:'£',label:'GBP £'},{sym:'kr',label:'NOK kr'},{sym:'¥',label:'JPY ¥'}];
 
-let cfg={currency:'$', tiers: DEFAULT_TIERS.map(t=>({...t}))};
+const CURRENCIES = [
+  { sym: '$',  label: 'USD $' },
+  { sym: '€',  label: 'EUR €' },
+  { sym: '£',  label: 'GBP £' },
+  { sym: 'kr', label: 'NOK kr' },
+  { sym: '¥',  label: 'JPY ¥' },
+];
 
-function loadSettings(){
-  try{
-    const s=JSON.parse(localStorage.getItem(SETTINGS_KEY));
-    if(s&&s.currency) cfg.currency=s.currency;
-    if(s&&s.tiers&&s.tiers.length===5) cfg.tiers=s.tiers;
-  }catch{}
+const CAT_ICONS = {
+  technical:   '⚙',
+  commercial:  '💰',
+  regulatory:  '⚖',
+  environmental:'🌿',
+  safety:      '🦺',
+  schedule:    '📅',
+  resource:    '👥',
+  external:    '🌐',
+  other:       '·',
+};
+
+let cfg = { currency: '$', tiers: DEFAULT_TIERS.map(t => ({ ...t })) };
+
+function loadSettings() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+    if (s && s.currency)                cfg.currency = s.currency;
+    if (s && s.tiers && s.tiers.length === 5) cfg.tiers = s.tiers;
+  } catch (_) {}
 }
-function saveSettings(){ localStorage.setItem(SETTINGS_KEY,JSON.stringify(cfg)); }
-
-function tierByLevel(l){ return cfg.tiers.find(t=>t.level===l)||cfg.tiers[2]; }
-function tierMid(t){
-  if(t.level===5) return t.hi;
-  return Math.round((t.lo+t.hi)/2);
+function saveSettings() {
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(cfg));
 }
-function emv(r){ return Math.round((r.probability/100)*tierMid(tierByLevel(r.impact))); }
 
-function fmtMoney(n){
-  const s=cfg.currency;
-  const post=(s==='kr'); // postfix currencies
-  const abs=Math.abs(n);
+// ═══════════════════════════════════════════════════════════
+// DATA LAYER
+// ═══════════════════════════════════════════════════════════
+
+let risks         = [];
+let idCounter     = 0;   // sequential counter, persisted alongside risks
+
+function load() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(DATA_KEY)) || {};
+    // Support both old array format and new { risks, idCounter } format
+    if (Array.isArray(stored)) {
+      risks     = stored;
+      idCounter = deriveCounter(risks);
+    } else {
+      risks     = stored.risks     || [];
+      idCounter = stored.idCounter || deriveCounter(risks);
+    }
+  } catch (_) {
+    risks     = [];
+    idCounter = 0;
+  }
+}
+
+/** Derive a safe starting counter from existing IDs (handles legacy data). */
+function deriveCounter(list) {
+  let max = 0;
+  list.forEach(r => {
+    const m = String(r.id || '').match(/^R-0*(\d+)$/);
+    if (m) max = Math.max(max, parseInt(m[1], 10));
+  });
+  return max;
+}
+
+function save() {
+  localStorage.setItem(DATA_KEY, JSON.stringify({ risks, idCounter }));
+}
+
+function byId(id) {
+  return risks.find(r => r.id === id);
+}
+
+/** Generates sequential IDs: R-001, R-002, … */
+function genId() {
+  idCounter += 1;
+  return 'R-' + String(idCounter).padStart(3, '0');
+}
+
+// ═══════════════════════════════════════════════════════════
+// DOMAIN HELPERS
+// ═══════════════════════════════════════════════════════════
+
+function tierByLevel(l) {
+  return cfg.tiers.find(t => t.level === l) || cfg.tiers[2];
+}
+
+function tierMid(t) {
+  // Level 5: upper bound is the midpoint (open-ended range)
+  if (t.level === 5) return t.hi;
+  return Math.round((t.lo + t.hi) / 2);
+}
+
+function emv(r) {
+  return Math.round((r.probability / 100) * tierMid(tierByLevel(r.impact)));
+}
+
+function scoreColor(r) {
+  return r.type === 'threat' ? 'var(--danger)' : 'var(--upside)';
+}
+
+function catIcon(c) {
+  return CAT_ICONS[c] || '·';
+}
+
+/** HTML-escape a string for safe insertion. */
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function fmtMoney(n) {
+  const sym  = cfg.currency;
+  const post = (sym === 'kr');   // postfix symbol (e.g. "100k kr")
+  const abs  = Math.abs(n);
   let num;
-  if(abs>=1000000) num=(abs/1000000).toFixed(1)+'M';
-  else if(abs>=1000) num=Math.round(abs/1000)+'k';
-  else num=String(abs);
-  return post ? num+'\u202f'+s : s+num;
+  if      (abs >= 1_000_000) num = (abs / 1_000_000).toFixed(1) + 'M';
+  else if (abs >= 1_000)     num = Math.round(abs / 1_000) + 'k';
+  else                       num = String(abs);
+  return post ? num + '\u202f' + sym : sym + num;
 }
 
-function tierRange(t){
-  const s=cfg.currency; const post=(s==='kr');
-  function fm(n){
-    const abs=Math.abs(n);
+function tierRange(t) {
+  function fm(n) {
+    const sym  = cfg.currency;
+    const post = (sym === 'kr');
+    const abs  = Math.abs(n);
     let num;
-    if(abs>=1000000) num=(abs/1000000).toFixed(1)+'M';
-    else if(abs>=1000) num=Math.round(abs/1000)+'k';
-    else num=String(abs);
-    return post?num+'\u202f'+s:s+num;
+    if      (abs >= 1_000_000) num = (abs / 1_000_000).toFixed(1) + 'M';
+    else if (abs >= 1_000)     num = Math.round(abs / 1_000) + 'k';
+    else                       num = String(abs);
+    return post ? num + '\u202f' + sym : sym + num;
   }
-  if(t.level===1) return '< '+fm(t.hi);
-  if(t.level===5) return '> '+fm(t.lo);
-  return fm(t.lo)+' – '+fm(t.hi);
+  if (t.level === 1) return '< '  + fm(t.hi);
+  if (t.level === 5) return '> '  + fm(t.lo);
+  return fm(t.lo) + ' – ' + fm(t.hi);
 }
-function scoreColor(r){return r.type==='threat'?'var(--danger)':'var(--upside)';}
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function ratingText(e,type){
-  // thresholds scale with tier 3 midpoint (moderate) as reference
-  const t3mid=tierMid(tierByLevel(3));
-  const hi=t3mid*1.5, med=t3mid*0.4, lo=t3mid*0.1;
-  if(type==='opportunity'){
-    if(e>=hi)  return{t:'◆◆◆ High upside',c:'var(--upside)'};
-    if(e>=med) return{t:'◆◆ Moderate upside',c:'var(--warn)'};
-    return{t:'◆ Low upside',c:'var(--faint)'};
+
+function ratingText(e, type) {
+  const t3mid = tierMid(tierByLevel(3));
+  const hi = t3mid * 1.5, med = t3mid * 0.4, lo = t3mid * 0.1;
+  if (type === 'opportunity') {
+    if (e >= hi)  return { t: '◆◆◆ High upside',     c: 'var(--upside)' };
+    if (e >= med) return { t: '◆◆ Moderate upside',  c: 'var(--warn)'   };
+    return              { t: '◆ Low upside',          c: 'var(--faint)'  };
   }
-  if(e>=hi)  return{t:'⚠⚠⚠ Critical',c:'var(--danger)'};
-  if(e>=med) return{t:'⚠⚠ High',c:'var(--warn)'};
-  if(e>=lo)  return{t:'⚠ Medium',c:'#5b8cd4'};
-  return{t:'· Low',c:'var(--faint)'};
+  if (e >= hi)  return { t: '⚠⚠⚠ Critical', c: 'var(--danger)' };
+  if (e >= med) return { t: '⚠⚠ High',      c: 'var(--warn)'   };
+  if (e >= lo)  return { t: '⚠ Medium',     c: '#5b8cd4'       };
+  return              { t: '· Low',          c: 'var(--faint)'  };
 }
 
-const CAT_ICONS={technical:'⚙',commercial:'$',regulatory:'⚖',environmental:'🌿',safety:'🦺',schedule:'📅',resource:'👥',external:'🌐',other:'·'};
-function catIcon(c){return CAT_ICONS[c]||'·';}
+function statusBadge(s) {
+  const classes = { open: 's-open', mitigated: 's-mitigated', closed: 's-closed' };
+  const cls = classes[s] || 's-open';
+  return `<span class="status-badge ${cls}"><span class="s-dot"></span>${s}</span>`;
+}
 
-// ── DATA ──────────────────────────────────────────────────────────────────
-const KEY='riskboard_v5';
-let risks=[];
-let currentFilter='all';
-let taskFilter='all';
-let cardMode='cards';
-let currentView='register';
-let activePanelId=null;
-let modalSelectedTier=3;
-let currentSort='emv';
+// ═══════════════════════════════════════════════════════════
+// UI STATE
+// ═══════════════════════════════════════════════════════════
 
-function load(){try{risks=JSON.parse(localStorage.getItem(KEY))||[];}catch{risks=[];}}
-function save(){localStorage.setItem(KEY,JSON.stringify(risks));}
-function byId(id){return risks.find(r=>r.id===id);}
-function genId(){return 'R-'+String(Date.now()).slice(-5);}
+let currentFilter    = 'all';
+let taskFilter       = 'all';
+let cardMode         = 'cards';
+let currentView      = 'register';
+let activePanelId    = null;
+let modalSelectedTier = 3;
+let currentSort      = 'emv';
 
-// ── SORTING ───────────────────────────────────────────────────────────────
-function sortedRisks(list){
-  return [...list].sort((a,b)=>{
-    if(currentSort==='emv')   return emv(b)-emv(a);
-    if(currentSort==='prob')  return b.probability-a.probability;
-    if(currentSort==='alpha') return a.name.localeCompare(b.name);
-    if(currentSort==='type')  return a.type.localeCompare(b.type)||emv(b)-emv(a);
-    return 0;
+// ═══════════════════════════════════════════════════════════
+// VIEW ROUTING
+// ═══════════════════════════════════════════════════════════
+
+function setView(v) {
+  currentView = v;
+  const views = ['register', 'focus', 'tasks', 'matrix', 'guide'];
+  views.forEach(n => {
+    document.getElementById('view-' + n).style.display = (n === v) ? '' : 'none';
+    document.getElementById('nav-' + n).classList.toggle('active', n === v);
   });
+
+  const titles = {
+    register: 'Risk Register',
+    focus:    'Focus List',
+    tasks:    'Mitigation Tasks',
+    matrix:   'Risk Matrix',
+    guide:    'Guide & Settings',
+  };
+  document.getElementById('topbar-title').textContent = titles[v];
+
+  const isRegister = v === 'register';
+  document.getElementById('vt').style.display          = isRegister ? '' : 'none';
+  document.getElementById('sort-select').style.display = isRegister ? '' : 'none';
+
+  if (v === 'register') renderRegister();
+  if (v === 'focus')    renderFocus();
+  if (v === 'tasks')    renderTasksView();
+  if (v === 'matrix')   renderMatrixBoth();
+  if (v === 'guide')    renderGuide();
 }
 
-// ── VIEWS ─────────────────────────────────────────────────────────────────
-function setView(v){
-  currentView=v;
-  ['register','focus','tasks','matrix','guide'].forEach(n=>{
-    document.getElementById('view-'+n).style.display=n===v?'':'none';
-    document.getElementById('nav-'+n).classList.toggle('active',n===v);
-  });
-  const titles={register:'Risk Register',focus:'Focus List',tasks:'Mitigation Tasks',matrix:'Risk Matrix',guide:'Guide & Settings'};
-  document.getElementById('topbar-title').textContent=titles[v];
-  const isReg=v==='register';
-  document.getElementById('vt').style.display=isReg?'':'none';
-  document.getElementById('sort-select').style.display=isReg?'':'none';
-  if(v==='register') renderRegister();
-  if(v==='focus')    renderFocus();
-  if(v==='tasks')    renderTasksView();
-  if(v==='matrix')   renderMatrixBoth();
-  if(v==='guide')    renderGuide();
-}
-function setCardView(m){
-  cardMode=m;
-  document.getElementById('vbtn-cards').classList.toggle('active',m==='cards');
-  document.getElementById('vbtn-list').classList.toggle('active',m==='list');
+function setCardView(m) {
+  cardMode = m;
+  document.getElementById('vbtn-cards').classList.toggle('active', m === 'cards');
+  document.getElementById('vbtn-list').classList.toggle('active',  m === 'list');
   renderRegister();
 }
-function setFilter(f,el){
-  currentFilter=f;
-  document.querySelectorAll('#view-register .filter-chip').forEach(c=>c.classList.remove('active'));
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('#view-register .filter-chip').forEach(c => c.classList.remove('active'));
   el.classList.add('active');
   renderRegister();
 }
-function setTF(f,el){
-  taskFilter=f;
-  document.querySelectorAll('#view-tasks .filter-chip').forEach(c=>c.classList.remove('active'));
+
+function setTF(f, el) {
+  taskFilter = f;
+  document.querySelectorAll('#view-tasks .filter-chip').forEach(c => c.classList.remove('active'));
   el.classList.add('active');
   renderTasksView();
 }
-function getFiltered(){
-  const q=(document.getElementById('search-input')||{}).value||'';
-  const ql=q.toLowerCase();
-  return risks.filter(r=>{
-    if(currentFilter==='threat'&&r.type!=='threat') return false;
-    if(currentFilter==='opportunity'&&r.type!=='opportunity') return false;
-    if(currentFilter==='open'&&r.status!=='open') return false;
-    if(currentFilter==='mitigated'&&r.status!=='mitigated') return false;
-    if(ql&&!r.name.toLowerCase().includes(ql)&&!(r.description||'').toLowerCase().includes(ql)) return false;
+
+// ═══════════════════════════════════════════════════════════
+// FILTERING & SORTING
+// ═══════════════════════════════════════════════════════════
+
+function getFiltered() {
+  const q  = (document.getElementById('search-input') || {}).value || '';
+  const ql = q.toLowerCase();
+  return risks.filter(r => {
+    if (currentFilter === 'threat'      && r.type   !== 'threat')      return false;
+    if (currentFilter === 'opportunity' && r.type   !== 'opportunity') return false;
+    if (currentFilter === 'open'        && r.status !== 'open')        return false;
+    if (currentFilter === 'mitigated'   && r.status !== 'mitigated')   return false;
+    if (ql && !r.name.toLowerCase().includes(ql) && !(r.description || '').toLowerCase().includes(ql)) return false;
     return true;
   });
 }
 
-function statusBadge(s){
-  const sym={open:'●',mitigated:'✓',closed:'—'};
-  const m={open:'s-open',mitigated:'s-mitigated',closed:'s-closed'};
-  return `<span class="status-badge ${m[s]||'s-open'}"><span class="s-dot"></span>${s}</span>`;
+function sortedRisks(list) {
+  return [...list].sort((a, b) => {
+    if (currentSort === 'emv')   return emv(b) - emv(a);
+    if (currentSort === 'prob')  return b.probability - a.probability;
+    if (currentSort === 'alpha') return a.name.localeCompare(b.name);
+    if (currentSort === 'type')  return a.type.localeCompare(b.type) || emv(b) - emv(a);
+    return 0;
+  });
 }
 
-// ── REGISTER ──────────────────────────────────────────────────────────────
-function renderRegister(){
-  const list=sortedRisks(getFiltered());
-  const el=document.getElementById('register-content');
-  if(!list.length){
-    el.innerHTML=`<div class="empty"><i class="ti ti-shield-off"></i><p>No risks found. Add one to get started.</p></div>`;
-    updateStats();return;
+// ═══════════════════════════════════════════════════════════
+// REGISTER VIEW
+// ═══════════════════════════════════════════════════════════
+
+function renderRegister() {
+  const list = sortedRisks(getFiltered());
+  const el   = document.getElementById('register-content');
+
+  if (!list.length) {
+    el.innerHTML = `<div class="empty"><i class="ti ti-shield-off"></i><p>No risks found. Add one to get started.</p></div>`;
+    updateStats();
+    return;
   }
 
-  const sortArrow=currentSort==='alpha'?'':'↓ ';
-
-  if(cardMode==='list'){
-    const sortCol=(field,label)=>{
-      const active=currentSort===field;
-      return `<th class="sortable${active?' sort-active':''}" onclick="currentSort='${field}';document.getElementById('sort-select').value='${field}';renderRegister()">${active?'↓ ':''}${label}</th>`;
-    };
-    el.innerHTML=`<table class="risk-table">
-      <thead><tr>
-        <th style="width:28px"></th>
-        <th style="width:28px"></th>
-        <th>ID</th>
-        ${sortCol('alpha','Name')}
-        <th>Type</th><th>Cat.</th><th>Status</th>
-        ${sortCol('prob','Prob')}
-        ${sortCol('emv','EMV')}
-        <th style="text-align:right">Tasks</th>
-      </tr></thead>
-      <tbody>${list.map(r=>{
-        const t=tierByLevel(r.impact);const e=emv(r);
-        return `<tr onclick="openPanel('${r.id}')">
-          <td style="color:${scoreColor(r)};font-size:14px">${r.type==='threat'?'⚠':'◆'}</td>
-          <td onclick="event.stopPropagation()"><button class="risk-pin ${r.focused?'pinned':''}" onclick="toggleRiskFocus('${r.id}')" title="${r.focused?'Remove from focus list':'Add to focus list'}">${r.focused?'★':'☆'}</button></td>
-          <td style="color:var(--faint);font-size:11px">${r.id}</td>
-          <td style="font-weight:500">${esc(r.name)}</td>
-          <td><span class="type-badge badge-${r.type}">${r.type==='threat'?'⚠ threat':'◆ opp.'}</span></td>
-          <td style="color:var(--muted);font-size:12px">${catIcon(r.category)} ${r.category||'—'}</td>
-          <td>${statusBadge(r.status)}</td>
-          <td style="text-align:right;color:var(--muted)">${r.probability}%</td>
-          <td style="text-align:right;font-weight:600;color:${scoreColor(r)}">${fmtMoney(e)}</td>
-          <td style="text-align:right;color:var(--faint)">${(r.tasks||[]).length}</td>
-        </tr>`;
-      }).join('')}</tbody></table>`;
+  if (cardMode === 'list') {
+    renderRegisterList(el, list);
   } else {
-    el.innerHTML=`<div class="risk-grid">${list.map(r=>{
-      const t=tierByLevel(r.impact);const e=emv(r);const tasks=r.tasks||[];
-      const done=tasks.filter(t=>t.done).length;
-      return `<div class="risk-card" onclick="openPanel('${r.id}')">
-        <div class="rca rca-${r.type==='threat'?'threat':'opp'}"></div>
+    renderRegisterCards(el, list);
+  }
+  updateStats();
+}
+
+function renderRegisterList(el, list) {
+  /** Sortable column header — clicking the header column sorts by that field. */
+  const sortTh = (field, label, extraClass = '') => {
+    const active = currentSort === field;
+    const cls = ['sortable', active ? 'sort-active' : '', extraClass].filter(Boolean).join(' ');
+    const arrow = active ? '↓ ' : '';
+    return `<th class="${cls}" onclick="currentSort='${field}'; document.getElementById('sort-select').value='${field}'; renderRegister()">${arrow}${label}</th>`;
+  };
+
+  const rows = list.map(r => {
+    const e = emv(r);
+    const pinned = r.focused ? 'pinned' : '';
+    const pinTitle = r.focused ? 'Remove from focus list' : 'Add to focus list';
+    const pinStar  = r.focused ? '★' : '☆';
+    return `<tr onclick="openPanel('${r.id}')">
+      <td style="color:${scoreColor(r)}; font-size:14px">${r.type === 'threat' ? '⚠' : '◆'}</td>
+      <td onclick="event.stopPropagation()">
+        <button class="risk-pin ${pinned}" onclick="toggleRiskFocus('${r.id}')" title="${pinTitle}">${pinStar}</button>
+      </td>
+      <td style="color:var(--faint); font-size:11px">${r.id}</td>
+      <td style="font-weight:500">${esc(r.name)}</td>
+      <td><span class="type-badge badge-${r.type}">${r.type === 'threat' ? '⚠ threat' : '◆ opp.'}</span></td>
+      <td style="color:var(--muted); font-size:12px">${catIcon(r.category)} ${r.category || '—'}</td>
+      <td>${statusBadge(r.status)}</td>
+      <td class="col-num" style="color:var(--muted)">${r.probability}%</td>
+      <td class="col-num" style="font-weight:600; color:${scoreColor(r)}">${fmtMoney(e)}</td>
+      <td class="col-num" style="color:var(--faint)">${(r.tasks || []).length}</td>
+    </tr>`;
+  }).join('');
+
+  el.innerHTML = `
+    <table class="risk-table">
+      <thead>
+        <tr>
+          <th style="width:24px"></th>
+          <th style="width:28px"></th>
+          <th>ID</th>
+          ${sortTh('alpha', 'Name')}
+          <th>Type</th>
+          <th>Category</th>
+          <th>Status</th>
+          ${sortTh('prob', 'Prob', 'col-num')}
+          ${sortTh('emv',  'EMV',  'col-num')}
+          <th class="col-num">Tasks</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+
+function renderRegisterCards(el, list) {
+  const cards = list.map(r => {
+    const tier  = tierByLevel(r.impact);
+    const e     = emv(r);
+    const tasks = r.tasks || [];
+    const done  = tasks.filter(t => t.done).length;
+    const pinned   = r.focused ? 'pinned' : '';
+    const pinTitle = r.focused ? 'Remove from focus list' : 'Add to focus list';
+    const pinStar  = r.focused ? '★' : '☆';
+
+    return `
+      <div class="risk-card" onclick="openPanel('${r.id}')">
+        <div class="rca rca-${r.type === 'threat' ? 'threat' : 'opp'}"></div>
         <div class="card-header">
           <div class="card-id-row">
-            <span style="font-size:13px;color:${scoreColor(r)}">${r.type==='threat'?'⚠':'◆'}</span>
+            <span style="font-size:13px; color:${scoreColor(r)}">${r.type === 'threat' ? '⚠' : '◆'}</span>
             <span class="card-id">${r.id}</span>
           </div>
           <span class="type-badge badge-${r.type}">${r.type}</span>
         </div>
         <div class="card-title">${esc(r.name)}</div>
-        <div class="card-desc">${r.description||'<em style="color:var(--faint)">No description added</em>'}</div>
+        <div class="card-desc">${r.description || '<em style="color:var(--faint)">No description added</em>'}</div>
         <div class="card-meta-row">
           ${statusBadge(r.status)}
-          <span style="font-size:11px;color:var(--faint)">${catIcon(r.category)} ${r.category||'other'}</span>
-          ${r.owner?`<span style="font-size:11px;color:var(--faint)">👤 ${esc(r.owner)}</span>`:''}
+          <span style="font-size:11px; color:var(--faint)">${catIcon(r.category)} ${r.category || 'other'}</span>
+          ${r.owner ? `<span style="font-size:11px; color:var(--faint)">👤 ${esc(r.owner)}</span>` : ''}
         </div>
         <div class="card-footer">
           <div class="prob-wrap">
             <div class="prob-label">Probability · ${r.probability}%</div>
-            <div class="prob-track"><div class="prob-fill ${r.type==='threat'?'tf':'of'}" style="width:${r.probability}%"></div></div>
+            <div class="prob-track">
+              <div class="prob-fill ${r.type === 'threat' ? 'tf' : 'of'}" style="width:${r.probability}%"></div>
+            </div>
           </div>
           <div class="card-emv-wrap">
             <div class="card-emv-lbl">EMV</div>
-            <div class="card-emv ${r.type==='threat'?'emv-threat':'emv-opp'}">${fmtMoney(e)}</div>
+            <div class="card-emv ${r.type === 'threat' ? 'emv-threat' : 'emv-opp'}">${fmtMoney(e)}</div>
           </div>
         </div>
         <div class="card-tier-row">
           <div class="tier-pip" style="background:${scoreColor(r)}"></div>
-          <span class="tier-lbl">Level ${r.impact} — ${t.name} · ${tierRange(t)}</span>
+          <span class="tier-lbl">Level ${r.impact} — ${tier.name} · ${tierRange(tier)}</span>
         </div>
-        ${tasks.length?`<div style="display:flex;gap:10px;margin-top:5px">
-          <div class="card-tasks-info"><i class="ti ti-checklist" style="font-size:11px"></i>${done}/${tasks.length} tasks</div>
-        </div>`:''}
-        <button class="risk-pin ${r.focused?'pinned':''}" onclick="event.stopPropagation();toggleRiskFocus('${r.id}')" title="${r.focused?'Remove from focus list':'Add to focus list'}" style="position:absolute;top:10px;right:10px">${r.focused?'★':'☆'}</button>
+        ${tasks.length ? `
+          <div style="display:flex; gap:10px; margin-top:5px">
+            <div class="card-tasks-info"><i class="ti ti-checklist" style="font-size:11px"></i>${done}/${tasks.length} tasks</div>
+          </div>` : ''}
+        <button class="risk-pin ${pinned}"
+          onclick="event.stopPropagation(); toggleRiskFocus('${r.id}')"
+          title="${pinTitle}"
+          style="position:absolute; top:10px; right:10px">${pinStar}</button>
       </div>`;
-    }).join('')}</div>`;
-  }
-  updateStats();
+  }).join('');
+
+  el.innerHTML = `<div class="risk-grid">${cards}</div>`;
 }
 
-// ── FOCUS LIST — per risk ─────────────────────────────────────────────────
-function getFocusedRisks(){return risks.filter(r=>r.focused);}
-function renderFocus(){
-  const focused=getFocusedRisks();
-  const el=document.getElementById('focus-content');
-  if(!focused.length){
-    el.innerHTML=`<div class="focus-empty">
-      <i class="ti ti-bookmark"></i>
-      <p style="font-family:var(--serif);font-size:15px;margin-bottom:6px">Your focus list is empty</p>
-      <p style="font-size:13px">Bookmark any risk using the ☆ button on its card to add it here.</p>
-    </div>`;
-    updateFocusBadge();return;
+// ═══════════════════════════════════════════════════════════
+// FOCUS LIST VIEW
+// ═══════════════════════════════════════════════════════════
+
+function getFocusedRisks() {
+  return risks.filter(r => r.focused);
+}
+
+function renderFocus() {
+  const focused = getFocusedRisks();
+  const el      = document.getElementById('focus-content');
+
+  if (!focused.length) {
+    el.innerHTML = `
+      <div class="focus-empty">
+        <i class="ti ti-bookmark"></i>
+        <p style="font-family:var(--serif); font-size:15px; margin-bottom:6px">Your focus list is empty</p>
+        <p style="font-size:13px">Bookmark any risk using the ☆ button on its card to add it here.</p>
+      </div>`;
+    updateFocusBadge();
+    return;
   }
-  // sort focused risks by EMV desc
-  const sorted=[...focused].sort((a,b)=>emv(b)-emv(a));
-  el.innerHTML=sorted.map(r=>{
-    const tasks=r.tasks||[];
-    const openTasks=tasks.filter(t=>!t.done);
-    const doneTasks=tasks.filter(t=>t.done);
-    const taskHtml=tasks.length
-      ? `<div style="border-top:1px solid var(--border);margin-top:10px;padding-top:4px">
-          ${tasks.map(t=>`<div class="focus-task-mini">
-            <div class="task-cb ${t.done?'done':''}" onclick="focusToggleTask('${r.id}','${t.text.replace(/'/g,"\\'")}',this)" style="margin-top:1px">${t.done?'<i class="ti ti-check"></i>':''}</div>
-            <span style="font-size:12px;${t.done?'text-decoration:line-through;color:var(--faint)':''}">${esc(t.text)}</span>
-          </div>`).join('')}
+
+  const sorted = [...focused].sort((a, b) => emv(b) - emv(a));
+
+  el.innerHTML = sorted.map(r => {
+    const tasks     = r.tasks || [];
+    const openTasks = tasks.filter(t => !t.done);
+    const doneTasks = tasks.filter(t =>  t.done);
+
+    const taskHtml = tasks.length
+      ? `<div style="border-top:1px solid var(--border); margin-top:10px; padding-top:4px">
+          ${tasks.map(t => `
+            <div class="focus-task-mini">
+              <div class="task-cb ${t.done ? 'done' : ''}"
+                onclick="focusToggleTask('${r.id}', '${t.text.replace(/'/g, "\\'")}', this)"
+                style="margin-top:1px">${t.done ? '<i class="ti ti-check"></i>' : ''}</div>
+              <span style="font-size:12px; ${t.done ? 'text-decoration:line-through; color:var(--faint)' : ''}">${esc(t.text)}</span>
+            </div>`).join('')}
         </div>`
       : `<div class="focus-no-tasks">No mitigation tasks added yet — open the risk to add some.</div>`;
-    return `<div class="focus-risk-card">
-      <div class="focus-risk-header">
-        <div style="font-size:16px;color:${scoreColor(r)};flex-shrink:0;margin-top:1px">${r.type==='threat'?'⚠':'◆'}</div>
-        <div class="focus-risk-title" onclick="openPanel('${r.id}')">${esc(r.name)}</div>
-        <button class="focus-unpin" onclick="toggleRiskFocus('${r.id}')" title="Remove from focus list"><i class="ti ti-bookmark-off"></i></button>
-      </div>
-      <div class="focus-risk-meta">
-        ${statusBadge(r.status)}
-        <span style="font-size:11px;color:var(--faint)">${catIcon(r.category)} ${r.category||'other'}</span>
-        ${r.owner?`<span style="font-size:11px;color:var(--faint)">👤 ${esc(r.owner)}</span>`:''}
-        <span style="font-size:12px;font-weight:600;color:${scoreColor(r)}">EMV ${fmtMoney(emv(r))}</span>
-        <span style="font-size:11px;color:var(--faint)">${r.probability}% prob · Level ${r.impact}</span>
-      </div>
-      ${r.description?`<div style="font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.5">${esc(r.description)}</div>`:''}
-      <div style="font-size:11px;color:var(--faint);margin-bottom:4px">
-        Tasks: ${doneTasks.length}/${tasks.length} done
-        ${openTasks.length?`<span style="color:var(--warn);margin-left:6px">● ${openTasks.length} open</span>`:''}
-      </div>
-      ${taskHtml}
-    </div>`;
+
+    return `
+      <div class="focus-risk-card">
+        <div class="focus-risk-header">
+          <div style="font-size:16px; color:${scoreColor(r)}; flex-shrink:0; margin-top:1px">${r.type === 'threat' ? '⚠' : '◆'}</div>
+          <div class="focus-risk-title" onclick="openPanel('${r.id}')">${esc(r.name)}</div>
+          <button class="focus-unpin" onclick="toggleRiskFocus('${r.id}')" title="Remove from focus list">
+            <i class="ti ti-bookmark-off"></i>
+          </button>
+        </div>
+        <div class="focus-risk-meta">
+          ${statusBadge(r.status)}
+          <span style="font-size:11px; color:var(--faint)">${catIcon(r.category)} ${r.category || 'other'}</span>
+          ${r.owner ? `<span style="font-size:11px; color:var(--faint)">👤 ${esc(r.owner)}</span>` : ''}
+          <span style="font-size:12px; font-weight:600; color:${scoreColor(r)}">EMV ${fmtMoney(emv(r))}</span>
+          <span style="font-size:11px; color:var(--faint)">${r.probability}% prob · Level ${r.impact}</span>
+        </div>
+        ${r.description ? `<div style="font-size:12px; color:var(--muted); margin-bottom:8px; line-height:1.5">${esc(r.description)}</div>` : ''}
+        <div style="font-size:11px; color:var(--faint); margin-bottom:4px">
+          Tasks: ${doneTasks.length}/${tasks.length} done
+          ${openTasks.length ? `<span style="color:var(--warn); margin-left:6px">● ${openTasks.length} open</span>` : ''}
+        </div>
+        ${taskHtml}
+      </div>`;
   }).join('');
+
   updateFocusBadge();
 }
-function focusToggleTask(riskId,text,cbEl){
-  // toggle task by matching text (avoids index drift)
-  const r=byId(riskId);if(!r)return;
-  const t=r.tasks.find(t=>t.text===text);if(!t)return;
-  t.done=!t.done;
-  cbEl.classList.toggle('done',t.done);
-  cbEl.innerHTML=t.done?'<i class="ti ti-check"></i>':'';
-  const span=cbEl.nextElementSibling;
-  if(span){span.style.textDecoration=t.done?'line-through':'';span.style.color=t.done?'var(--faint)':'';}
-  save();renderRegister();
-  if(activePanelId===riskId) renderPanel(r);
-  if(currentView==='tasks') renderTasksView();
-}
-function updateFocusBadge(){
-  const n=getFocusedRisks().length;
-  const b=document.getElementById('focus-badge');
-  if(n>0){b.textContent=n;b.style.display='';}
-  else b.style.display='none';
-}
-function toggleRiskFocus(id){
-  const r=byId(id);if(!r)return;
-  r.focused=!r.focused;save();
+
+function focusToggleTask(riskId, text, cbEl) {
+  const r = byId(riskId);
+  if (!r) return;
+  const t = r.tasks.find(t => t.text === text);
+  if (!t) return;
+  t.done = !t.done;
+  cbEl.classList.toggle('done', t.done);
+  cbEl.innerHTML = t.done ? '<i class="ti ti-check"></i>' : '';
+  const span = cbEl.nextElementSibling;
+  if (span) {
+    span.style.textDecoration = t.done ? 'line-through' : '';
+    span.style.color          = t.done ? 'var(--faint)' : '';
+  }
+  save();
   renderRegister();
-  if(currentView==='focus') renderFocus();
+  if (activePanelId === riskId) renderPanel(r);
+  if (currentView === 'tasks')  renderTasksView();
+}
+
+function updateFocusBadge() {
+  const n = getFocusedRisks().length;
+  const b = document.getElementById('focus-badge');
+  if (n > 0) { b.textContent = n; b.style.display = ''; }
+  else b.style.display = 'none';
+}
+
+function toggleRiskFocus(id) {
+  const r = byId(id);
+  if (!r) return;
+  r.focused = !r.focused;
+  save();
+  renderRegister();
+  if (currentView === 'focus') renderFocus();
   else updateFocusBadge();
 }
 
-// ── ALL TASKS VIEW ────────────────────────────────────────────────────────
-function renderTasksView(){
-  const q=(document.getElementById('task-search')||{}).value||'';
-  const ql=q.toLowerCase();
-  const rows=[];
-  risks.forEach(r=>{
-    (r.tasks||[]).forEach((t,i)=>{
-      if(taskFilter==='open'&&t.done) return;
-      if(taskFilter==='done'&&!t.done) return;
-      if(taskFilter==='threat'&&r.type!=='threat') return;
-      if(taskFilter==='opp'&&r.type!=='opportunity') return;
-      if(ql&&!t.text.toLowerCase().includes(ql)&&!r.name.toLowerCase().includes(ql)) return;
-      rows.push({r,t,i});
+// ═══════════════════════════════════════════════════════════
+// ALL TASKS VIEW
+// ═══════════════════════════════════════════════════════════
+
+function renderTasksView() {
+  const q  = (document.getElementById('task-search') || {}).value || '';
+  const ql = q.toLowerCase();
+  const rows = [];
+
+  risks.forEach(r => {
+    (r.tasks || []).forEach((t, i) => {
+      if (taskFilter === 'open'   &&  t.done)              return;
+      if (taskFilter === 'done'   && !t.done)              return;
+      if (taskFilter === 'threat' && r.type !== 'threat')  return;
+      if (taskFilter === 'opp'    && r.type !== 'opportunity') return;
+      if (ql && !t.text.toLowerCase().includes(ql) && !r.name.toLowerCase().includes(ql)) return;
+      rows.push({ r, t, i });
     });
   });
-  rows.sort((a,b)=>emv(b.r)-emv(a.r));
-  const el=document.getElementById('tasks-content');
-  if(!rows.length){el.innerHTML=`<div class="empty"><i class="ti ti-checklist"></i><p>No tasks found.</p></div>`;return;}
-  el.innerHTML=`<table class="tasks-table">
-    <thead><tr>
-      <th style="width:28px"></th>
-      <th>Task</th>
-      <th>Risk / source</th>
-      <th>Category</th>
-      <th>Status</th>
-      <th style="text-align:right">Risk EMV</th>
-    </tr></thead>
-    <tbody>${rows.map(({r,t,i})=>`<tr>
-      <td><div class="task-cb ${t.done?'done':''}" onclick="toggleTaskGlobal('${r.id}',${i})">${t.done?'<i class="ti ti-check"></i>':''}</div></td>
-      <td><span class="${t.done?'task-text done':'task-text'}">${esc(t.text)}</span></td>
-      <td><span class="risk-tag ${r.type==='threat'?'thr':'opp'}" onclick="openPanel('${r.id}')">${r.type==='threat'?'⚠':'◆'} ${esc(r.name)}</span></td>
-      <td style="color:var(--muted);font-size:12px">${catIcon(r.category)} ${r.category||'—'}</td>
+
+  rows.sort((a, b) => emv(b.r) - emv(a.r));
+
+  const el = document.getElementById('tasks-content');
+  if (!rows.length) {
+    el.innerHTML = `<div class="empty"><i class="ti ti-checklist"></i><p>No tasks found.</p></div>`;
+    return;
+  }
+
+  const tableRows = rows.map(({ r, t, i }) => `
+    <tr>
+      <td>
+        <div class="task-cb ${t.done ? 'done' : ''}" onclick="toggleTaskGlobal('${r.id}', ${i})">
+          ${t.done ? '<i class="ti ti-check"></i>' : ''}
+        </div>
+      </td>
+      <td><span class="${t.done ? 'task-text done' : 'task-text'}">${esc(t.text)}</span></td>
+      <td>
+        <span class="risk-tag ${r.type === 'threat' ? 'thr' : 'opp'}" onclick="openPanel('${r.id}')">
+          ${r.type === 'threat' ? '⚠' : '◆'} ${esc(r.name)}
+        </span>
+      </td>
+      <td style="color:var(--muted); font-size:12px">${catIcon(r.category)} ${r.category || '—'}</td>
       <td>${statusBadge(r.status)}</td>
-      <td style="text-align:right;font-weight:600;color:${scoreColor(r)}">${fmtMoney(emv(r))}</td>
-    </tr>`).join('')}
-    </tbody></table>`;
-}
-function toggleTaskGlobal(riskId,idx){
-  const r=byId(riskId);if(!r)return;
-  r.tasks[idx].done=!r.tasks[idx].done;
-  save();renderTasksView();renderRegister();
-  if(activePanelId===riskId) renderPanel(r);
-  if(currentView==='focus') renderFocus();
+      <td class="col-num" style="font-weight:600; color:${scoreColor(r)}">${fmtMoney(emv(r))}</td>
+    </tr>`).join('');
+
+  el.innerHTML = `
+    <table class="tasks-table">
+      <thead>
+        <tr>
+          <th style="width:28px"></th>
+          <th>Task</th>
+          <th>Risk / source</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th class="col-num">Risk EMV</th>
+        </tr>
+      </thead>
+      <tbody>${tableRows}</tbody>
+    </table>`;
 }
 
-// ── MATRIX ────────────────────────────────────────────────────────────────
-function renderMatrixBoth(){
-  renderOneMatrix('matrix-threats',risks.filter(r=>r.type==='threat'),'var(--danger)','threat');
-  renderOneMatrix('matrix-opps',risks.filter(r=>r.type==='opportunity'),'var(--upside)','opp');
+function toggleTaskGlobal(riskId, idx) {
+  const r = byId(riskId);
+  if (!r) return;
+  r.tasks[idx].done = !r.tasks[idx].done;
+  save();
+  renderTasksView();
+  renderRegister();
+  if (activePanelId === riskId) renderPanel(r);
+  if (currentView === 'focus')  renderFocus();
 }
-function mxCellBg(col,row,type){
-  const s=col*row;
-  if(type==='threat'){if(s>=15)return 'rgba(192,57,43,0.14)';if(s>=8)return 'rgba(176,125,26,0.10)';if(s>=3)return 'rgba(91,79,207,0.05)';return 'rgba(0,0,0,0.025)';}
-  if(s>=15)return 'rgba(91,79,207,0.15)';if(s>=8)return 'rgba(91,79,207,0.08)';if(s>=3)return 'rgba(91,79,207,0.04)';return 'rgba(0,0,0,0.02)';
+
+// ═══════════════════════════════════════════════════════════
+// RISK MATRIX VIEW
+// ═══════════════════════════════════════════════════════════
+
+function renderMatrixBoth() {
+  renderOneMatrix('matrix-threats-container', risks.filter(r => r.type === 'threat'),      'var(--danger)', 'threat');
+  renderOneMatrix('matrix-opps-container',    risks.filter(r => r.type === 'opportunity'), 'var(--upside)', 'opp');
 }
-function renderOneMatrix(elId,filtered,dotColor,type){
-  const el=document.getElementById(elId);if(!el)return;
-  const cells={};
-  filtered.forEach(r=>{const col=Math.ceil(r.probability/20);const row=r.impact;const k=col+','+row;if(!cells[k])cells[k]=[];cells[k].push(r);});
-  let html='';
-  for(let row=5;row>=1;row--){
-    html+=`<div class="mx-axis"></div>`;
-    for(let col=1;col<=5;col++){
-      const items=(cells[col+','+row])||[];
-      const dots=items.map(r=>`<div class="mx-dot" style="background:${dotColor}" onclick="openPanel('${r.id}')" title="${esc(r.name)} — EMV ${fmtMoney(emv(r))}"></div>`).join('');
-      html+=`<div class="mx-cell" style="background:${mxCellBg(col,row,type)}">
-        <div class="mx-dots">${dots}</div>
-        ${!items.length?`<span style="font-size:7px;color:rgba(0,0,0,0.12)">${fmtMoney(Math.round(col*0.3*tierByLevel(row).mid))}</span>`:''}
-      </div>`;
+
+function mxCellBg(col, row, type) {
+  const score = col * row;
+  if (type === 'threat') {
+    if (score >= 15) return 'rgba(192,57,43,0.14)';
+    if (score >= 8)  return 'rgba(176,125,26,0.10)';
+    if (score >= 3)  return 'rgba(91,79,207,0.05)';
+    return 'rgba(0,0,0,0.025)';
+  }
+  if (score >= 15) return 'rgba(91,79,207,0.15)';
+  if (score >= 8)  return 'rgba(91,79,207,0.08)';
+  if (score >= 3)  return 'rgba(91,79,207,0.04)';
+  return 'rgba(0,0,0,0.02)';
+}
+
+function renderOneMatrix(containerId, filtered, dotColor, type) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  // Build cell lookup: key = "col,row"
+  const cells = {};
+  filtered.forEach(r => {
+    const col = Math.ceil(r.probability / 20);  // probability band 1–5
+    const row = r.impact;                        // consequence level 1–5
+    const key = col + ',' + row;
+    if (!cells[key]) cells[key] = [];
+    cells[key].push(r);
+  });
+
+  /*
+   * Grid layout: rows iterate impact 5→1 (top = highest impact).
+   * Each row starts with a y-axis label in the first column,
+   * followed by 5 probability-band cells.
+   * Using CSS Grid, the axis label is always vertically centred
+   * with its corresponding row of cells — this fixes the alignment bug.
+   */
+  let gridHtml = '';
+  for (let row = 5; row >= 1; row--) {
+    // Y-axis label (first column of each grid row)
+    gridHtml += `<div class="mx-axis-label">${row}</div>`;
+
+    for (let col = 1; col <= 5; col++) {
+      const items = cells[col + ',' + row] || [];
+      const dots  = items.map(r =>
+        `<div class="mx-dot" style="background:${dotColor}"
+          onclick="openPanel('${r.id}')"
+          title="${esc(r.name)} — EMV ${fmtMoney(emv(r))}"></div>`
+      ).join('');
+
+      const emptyLabel = items.length === 0
+        ? `<span style="font-size:7px; color:rgba(0,0,0,0.10)">${fmtMoney(Math.round(col * 0.3 * tierMid(tierByLevel(row))))}</span>`
+        : '';
+
+      gridHtml += `
+        <div class="mx-cell" style="background:${mxCellBg(col, row, type)}">
+          <div class="mx-dots">${dots}</div>
+          ${emptyLabel}
+        </div>`;
     }
   }
-  el.innerHTML=html;
+
+  // X-axis label row (one spacer + 5 labels, matching the grid columns)
+  const xLabels = ['1–20%', '21–40%', '41–60%', '61–80%', '81–100%']
+    .map(l => `<div class="mx-xlabel">${l}</div>`)
+    .join('');
+
+  container.innerHTML = `
+    <div class="matrix-outer">
+      <div class="matrix-wrap">${gridHtml}</div>
+      <div class="mx-xlabel-row">
+        <div></div>${xLabels}
+      </div>
+      <div class="mx-axis-caption">Probability →</div>
+    </div>`;
 }
 
-// ── PANEL ─────────────────────────────────────────────────────────────────
-function openPanel(id){
-  activePanelId=id;
-  const r=byId(id);if(!r)return;
-  document.getElementById('p-id').textContent=r.id+' · '+catIcon(r.category)+' '+(r.category||'other');
-  document.getElementById('p-name').textContent=(r.type==='threat'?'⚠ ':'◆ ')+r.name;
-  // sync focus bookmark button
-  const fb=document.getElementById('panel-focus-btn');
-  if(fb){fb.textContent=r.focused?'★':'☆';fb.classList.toggle('pinned',!!r.focused);fb.title=r.focused?'Remove from focus list':'Add to focus list';}
+// ═══════════════════════════════════════════════════════════
+// DETAIL PANEL
+// ═══════════════════════════════════════════════════════════
+
+function openPanel(id) {
+  activePanelId = id;
+  const r = byId(id);
+  if (!r) return;
+
+  document.getElementById('p-id').textContent   = r.id + ' · ' + catIcon(r.category) + ' ' + (r.category || 'other');
+  document.getElementById('p-name').textContent = (r.type === 'threat' ? '⚠ ' : '◆ ') + r.name;
+
+  const fb = document.getElementById('panel-focus-btn');
+  if (fb) {
+    fb.textContent = r.focused ? '★' : '☆';
+    fb.classList.toggle('pinned', !!r.focused);
+    fb.title = r.focused ? 'Remove from focus list' : 'Add to focus list';
+  }
+
   renderPanel(r);
   document.getElementById('detail-panel').classList.add('open');
   document.getElementById('panel-overlay').classList.add('show');
 }
-function toggleRiskFocusPanel(){
-  if(!activePanelId)return;
-  const r=byId(activePanelId);if(!r)return;
-  r.focused=!r.focused;save();
-  const fb=document.getElementById('panel-focus-btn');
-  if(fb){fb.textContent=r.focused?'★':'☆';fb.classList.toggle('pinned',r.focused);fb.title=r.focused?'Remove from focus list':'Add to focus list';}
-  updateFocusBadge();renderRegister();
-  if(currentView==='focus') renderFocus();
-}
-function closePanel(){
-  document.getElementById('detail-panel').classList.remove('open');
-  document.getElementById('panel-overlay').classList.remove('show');
-  activePanelId=null;
-}
-function deleteRisk(){
-  if(!activePanelId||!confirm('Delete this risk and all its tasks?'))return;
-  risks=risks.filter(r=>r.id!==activePanelId);
-  save();closePanel();renderRegister();
-  if(currentView==='tasks') renderTasksView();
-  if(currentView==='focus') renderFocus();
-  if(currentView==='matrix') renderMatrixBoth();
+
+function toggleRiskFocusPanel() {
+  if (!activePanelId) return;
+  const r = byId(activePanelId);
+  if (!r) return;
+  r.focused = !r.focused;
+  save();
+
+  const fb = document.getElementById('panel-focus-btn');
+  if (fb) {
+    fb.textContent = r.focused ? '★' : '☆';
+    fb.classList.toggle('pinned', r.focused);
+    fb.title = r.focused ? 'Remove from focus list' : 'Add to focus list';
+  }
+
+  updateFocusBadge();
+  renderRegister();
+  if (currentView === 'focus') renderFocus();
 }
 
-function renderPanel(r){
-  const e=emv(r);const rating=ratingText(e,r.type);const tier=tierByLevel(r.impact);
-  const tasks=r.tasks||[];
-  const impactLbl=r.type==='opportunity'?'Upside level':'Consequence level';
-  document.getElementById('panel-body').innerHTML=`
+function closePanel() {
+  document.getElementById('detail-panel').classList.remove('open');
+  document.getElementById('panel-overlay').classList.remove('show');
+  activePanelId = null;
+}
+
+function deleteRisk() {
+  if (!activePanelId || !confirm('Delete this risk and all its tasks?')) return;
+  risks = risks.filter(r => r.id !== activePanelId);
+  save();
+  closePanel();
+  renderRegister();
+  if (currentView === 'tasks')  renderTasksView();
+  if (currentView === 'focus')  renderFocus();
+  if (currentView === 'matrix') renderMatrixBoth();
+}
+
+function renderPanel(r) {
+  const e         = emv(r);
+  const rating    = ratingText(e, r.type);
+  const tier      = tierByLevel(r.impact);
+  const tasks     = r.tasks || [];
+  const impactLbl = r.type === 'opportunity' ? 'Upside level' : 'Consequence level';
+
+  const tierOptions = cfg.tiers.map(t => `
+    <div class="tier-option ${r.impact === t.level ? (r.type === 'threat' ? 'selected-threat' : 'selected-opp') : ''}"
+      onclick="liveImpact('${r.id}', ${t.level})">
+      <div class="tier-num ${r.type === 'threat' ? 'tier-num-threat' : 'tier-num-opp'}">${t.level}</div>
+      <div class="tier-info">
+        <div class="tier-name">${t.name} <span style="color:var(--faint); font-weight:400; font-size:11px">· ${tierRange(t)}</span></div>
+        <div class="tier-desc">${t.desc}</div>
+      </div>
+    </div>`).join('');
+
+  const taskItems = tasks.map((t, i) => `
+    <div class="task-row">
+      <div class="task-cb ${t.done ? 'done' : ''}" onclick="pToggleTask('${r.id}', ${i})">
+        ${t.done ? '<i class="ti ti-check"></i>' : ''}
+      </div>
+      <span class="task-text ${t.done ? 'done' : ''}">${esc(t.text)}</span>
+      <button class="task-del-btn" onclick="pDelTask('${r.id}', ${i})"><i class="ti ti-x"></i></button>
+    </div>`).join('');
+
+  const catOptions = ['technical','commercial','regulatory','environmental','safety','schedule','resource','external','other']
+    .map(c => `<option value="${c}" ${r.category === c ? 'selected' : ''}>${catIcon(c)} ${c}</option>`)
+    .join('');
+
+  document.getElementById('panel-body').innerHTML = `
     <div class="emv-card">
       <div class="emv-card-row">
         <div class="emv-cell">
-          <div class="emv-cell-lbl">${r.type==='threat'?'Expected loss':'Expected gain'}</div>
+          <div class="emv-cell-lbl">${r.type === 'threat' ? 'Expected loss' : 'Expected gain'}</div>
           <div class="emv-cell-val" id="pv-emv" style="color:${scoreColor(r)}">${fmtMoney(e)}</div>
         </div>
         <div class="emv-cell">
@@ -1081,382 +2009,498 @@ function renderPanel(r){
           <div>${statusBadge(r.status)}</div>
         </div>
       </div>
-      <div class="emv-formula" id="pv-formula">${r.probability}% × ${fmtMoney(tier.mid)} (${tier.name} midpoint) = <strong>${fmtMoney(e)}</strong></div>
+      <div class="emv-formula" id="pv-formula">
+        ${r.probability}% × ${fmtMoney(tierMid(tier))} (${tier.name} midpoint) = <strong>${fmtMoney(e)}</strong>
+      </div>
     </div>
 
     <div class="sec-head">Details</div>
     <div class="form-group">
       <label>Name</label>
-      <input type="text" value="${esc(r.name)}" onchange="fldUpdate('${r.id}','name',this.value)">
+      <input type="text" value="${esc(r.name)}" onchange="fldUpdate('${r.id}', 'name', this.value)">
     </div>
     <div class="row-2">
       <div class="form-group">
         <label>Type</label>
-        <select onchange="fldUpdate('${r.id}','type',this.value);openPanel('${r.id}')">
-          <option value="threat" ${r.type==='threat'?'selected':''}>⚠ Threat</option>
-          <option value="opportunity" ${r.type==='opportunity'?'selected':''}>◆ Opportunity</option>
+        <select onchange="fldUpdate('${r.id}', 'type', this.value); openPanel('${r.id}')">
+          <option value="threat"      ${r.type === 'threat'      ? 'selected' : ''}>⚠ Threat</option>
+          <option value="opportunity" ${r.type === 'opportunity' ? 'selected' : ''}>◆ Opportunity</option>
         </select>
       </div>
       <div class="form-group">
         <label>Category</label>
-        <select onchange="fldUpdate('${r.id}','category',this.value)">
-          ${['technical','commercial','regulatory','environmental','safety','schedule','resource','external','other'].map(c=>`<option value="${c}" ${r.category===c?'selected':''}>${catIcon(c)} ${c}</option>`).join('')}
-        </select>
+        <select onchange="fldUpdate('${r.id}', 'category', this.value)">${catOptions}</select>
       </div>
     </div>
     <div class="form-group">
       <label>Description</label>
-      <textarea onchange="fldUpdate('${r.id}','description',this.value)">${esc(r.description||'')}</textarea>
+      <textarea onchange="fldUpdate('${r.id}', 'description', this.value)">${esc(r.description || '')}</textarea>
     </div>
     <div class="row-2">
       <div class="form-group">
         <label>Owner</label>
-        <input type="text" value="${esc(r.owner||'')}" placeholder="Name or role" onchange="fldUpdate('${r.id}','owner',this.value)">
+        <input type="text" value="${esc(r.owner || '')}" placeholder="Name or role"
+          onchange="fldUpdate('${r.id}', 'owner', this.value)">
       </div>
       <div class="form-group">
         <label>Status</label>
-        <select onchange="fldUpdate('${r.id}','status',this.value);openPanel('${r.id}')">
-          <option value="open" ${r.status==='open'?'selected':''}>● Open</option>
-          <option value="mitigated" ${r.status==='mitigated'?'selected':''}>✓ Mitigated</option>
-          <option value="closed" ${r.status==='closed'?'selected':''}>— Closed</option>
+        <select onchange="fldUpdate('${r.id}', 'status', this.value); openPanel('${r.id}')">
+          <option value="open"      ${r.status === 'open'      ? 'selected' : ''}>● Open</option>
+          <option value="mitigated" ${r.status === 'mitigated' ? 'selected' : ''}>✓ Mitigated</option>
+          <option value="closed"    ${r.status === 'closed'    ? 'selected' : ''}>— Closed</option>
         </select>
       </div>
     </div>
 
-    <div class="sec-head">Probability & ${impactLbl}</div>
+    <div class="sec-head">Probability &amp; ${impactLbl}</div>
     <div class="form-group">
-      <label>Probability — <span id="pp-val" style="color:var(--accent);font-weight:600">${r.probability}%</span></label>
+      <label>Probability — <span id="pp-val" style="color:var(--accent); font-weight:600">${r.probability}%</span></label>
       <div class="range-row">
         <input type="range" min="1" max="100" step="1" value="${r.probability}"
-          oninput="liveProb('${r.id}',parseInt(this.value))">
+          oninput="liveProb('${r.id}', parseInt(this.value))">
       </div>
     </div>
     <div class="form-group">
       <label>${impactLbl}</label>
-      <div class="tier-picker" id="panel-tier-picker">
-        ${cfg.tiers.map(t=>`<div class="tier-option ${r.impact===t.level?(r.type==='threat'?'selected-threat':'selected-opp'):''}" onclick="liveImpact('${r.id}',${t.level})">
-          <div class="tier-num ${r.type==='threat'?'tier-num-threat':'tier-num-opp'}">${t.level}</div>
-          <div class="tier-info">
-            <div class="tier-name">${t.name} <span style="color:var(--faint);font-weight:400;font-size:11px">· ${tierRange(t)}</span></div>
-            <div class="tier-desc">${t.desc}</div>
-          </div>
-        </div>`).join('')}
-      </div>
+      <div class="tier-picker" id="panel-tier-picker">${tierOptions}</div>
     </div>
 
-    <div class="sec-head">Mitigation tasks — ${tasks.filter(t=>t.done).length}/${tasks.length} done</div>
-    <div class="task-list" id="panel-tasks">
-      ${tasks.map((t,i)=>`
-        <div class="task-row">
-          <div class="task-cb ${t.done?'done':''}" onclick="pToggleTask('${r.id}',${i})">${t.done?'<i class="ti ti-check"></i>':''}</div>
-          <span class="task-text ${t.done?'done':''}">${esc(t.text)}</span>
-          <button class="task-del-btn" onclick="pDelTask('${r.id}',${i})"><i class="ti ti-x"></i></button>
-        </div>`).join('')}
-    </div>
+    <div class="sec-head">Mitigation tasks — ${tasks.filter(t => t.done).length}/${tasks.length} done</div>
+    <div class="task-list" id="panel-tasks">${taskItems}</div>
     <div class="add-task-row">
       <input type="text" id="new-task-input" placeholder="Add mitigation action…"
-        onkeydown="if(event.key==='Enter')pAddTask('${r.id}')">
+        onkeydown="if(event.key === 'Enter') pAddTask('${r.id}')">
       <button class="btn btn-sm" onclick="pAddTask('${r.id}')"><i class="ti ti-plus"></i></button>
     </div>
     <div class="divider"></div>
-    <div style="font-size:11px;color:var(--faint)">Created ${new Date(r.createdAt).toLocaleDateString()}</div>
-  `;
+    <div style="font-size:11px; color:var(--faint)">Created ${new Date(r.createdAt).toLocaleDateString()}</div>`;
 }
 
-function refreshEMVDisplay(r){
-  const e=emv(r);const rating=ratingText(e,r.type);const tier=tierByLevel(r.impact);
-  const ev=document.getElementById('pv-emv');if(ev){ev.textContent=fmtMoney(e);ev.style.color=scoreColor(r);}
-  const rv=document.getElementById('pv-rating');if(rv){rv.textContent=rating.t;rv.style.color=rating.c;}
-  const fv=document.getElementById('pv-formula');if(fv)fv.innerHTML=`${r.probability}% × ${fmtMoney(tier.mid)} (${tier.name} midpoint) = <strong>${fmtMoney(e)}</strong>`;
-  const pv=document.getElementById('pp-val');if(pv)pv.textContent=r.probability+'%';
+function refreshEMVDisplay(r) {
+  const e      = emv(r);
+  const rating = ratingText(e, r.type);
+  const tier   = tierByLevel(r.impact);
+
+  const ev = document.getElementById('pv-emv');
+  if (ev) { ev.textContent = fmtMoney(e); ev.style.color = scoreColor(r); }
+
+  const rv = document.getElementById('pv-rating');
+  if (rv) { rv.textContent = rating.t; rv.style.color = rating.c; }
+
+  const fv = document.getElementById('pv-formula');
+  if (fv) fv.innerHTML = `${r.probability}% × ${fmtMoney(tierMid(tier))} (${tier.name} midpoint) = <strong>${fmtMoney(e)}</strong>`;
+
+  const pv = document.getElementById('pp-val');
+  if (pv) pv.textContent = r.probability + '%';
 }
-function liveProb(id,val){
-  const r=byId(id);if(!r)return;r.probability=val;save();
-  refreshEMVDisplay(r);renderRegister();
-  if(currentView==='tasks') renderTasksView();
-  if(currentView==='matrix') renderMatrixBoth();
-}
-function liveImpact(id,level){
-  const r=byId(id);if(!r)return;r.impact=level;save();
-  document.querySelectorAll('#panel-tier-picker .tier-option').forEach((el,i)=>{
-    el.classList.remove('selected-threat','selected-opp');
-    if(cfg.tiers[i].level===level)el.classList.add(r.type==='threat'?'selected-threat':'selected-opp');
-  });
-  refreshEMVDisplay(r);renderRegister();
-  if(currentView==='tasks') renderTasksView();
-  if(currentView==='matrix') renderMatrixBoth();
-}
-function fldUpdate(id,field,val){
-  const r=byId(id);if(!r)return;r[field]=val;save();
-  if(field==='name')document.getElementById('p-name').textContent=(r.type==='threat'?'⚠ ':'◆ ')+val;
+
+function liveProb(id, val) {
+  const r = byId(id);
+  if (!r) return;
+  r.probability = val;
+  save();
+  refreshEMVDisplay(r);
   renderRegister();
-  if(currentView==='tasks') renderTasksView();
-}
-function pToggleTask(rid,i){const r=byId(rid);if(!r)return;r.tasks[i].done=!r.tasks[i].done;save();renderPanel(r);renderRegister();if(currentView==='tasks')renderTasksView();if(currentView==='focus')renderFocus();}
-function pDelTask(rid,i){const r=byId(rid);if(!r)return;r.tasks.splice(i,1);save();renderPanel(r);renderRegister();if(currentView==='tasks')renderTasksView();if(currentView==='focus')renderFocus();}
-function pAddTask(rid){
-  const inp=document.getElementById('new-task-input');
-  const text=(inp.value||'').trim();if(!text)return;
-  const r=byId(rid);if(!r)return;
-  if(!r.tasks)r.tasks=[];
-  r.tasks.push({text,done:false,focused:false});
-  save();renderPanel(r);renderRegister();
-  if(currentView==='tasks')renderTasksView();
-  setTimeout(()=>{const ni=document.getElementById('new-task-input');if(ni)ni.focus();},20);
+  if (currentView === 'tasks')  renderTasksView();
+  if (currentView === 'matrix') renderMatrixBoth();
 }
 
-// ── ADD MODAL ─────────────────────────────────────────────────────────────
-function buildTierPicker(type){
-  return cfg.tiers.map(t=>`
-    <div class="tier-option ${t.level===modalSelectedTier?(type==='threat'?'selected-threat':'selected-opp'):''}" onclick="selectModalTier(${t.level})">
-      <div class="tier-num ${type==='threat'?'tier-num-threat':'tier-num-opp'}">${t.level}</div>
+function liveImpact(id, level) {
+  const r = byId(id);
+  if (!r) return;
+  r.impact = level;
+  save();
+  document.querySelectorAll('#panel-tier-picker .tier-option').forEach((el, i) => {
+    el.classList.remove('selected-threat', 'selected-opp');
+    if (cfg.tiers[i].level === level) el.classList.add(r.type === 'threat' ? 'selected-threat' : 'selected-opp');
+  });
+  refreshEMVDisplay(r);
+  renderRegister();
+  if (currentView === 'tasks')  renderTasksView();
+  if (currentView === 'matrix') renderMatrixBoth();
+}
+
+function fldUpdate(id, field, val) {
+  const r = byId(id);
+  if (!r) return;
+  r[field] = val;
+  save();
+  if (field === 'name') {
+    document.getElementById('p-name').textContent = (r.type === 'threat' ? '⚠ ' : '◆ ') + val;
+  }
+  renderRegister();
+  if (currentView === 'tasks') renderTasksView();
+}
+
+function pToggleTask(rid, i) {
+  const r = byId(rid);
+  if (!r) return;
+  r.tasks[i].done = !r.tasks[i].done;
+  save();
+  renderPanel(r);
+  renderRegister();
+  if (currentView === 'tasks') renderTasksView();
+  if (currentView === 'focus') renderFocus();
+}
+
+function pDelTask(rid, i) {
+  const r = byId(rid);
+  if (!r) return;
+  r.tasks.splice(i, 1);
+  save();
+  renderPanel(r);
+  renderRegister();
+  if (currentView === 'tasks') renderTasksView();
+  if (currentView === 'focus') renderFocus();
+}
+
+function pAddTask(rid) {
+  const inp  = document.getElementById('new-task-input');
+  const text = (inp.value || '').trim();
+  if (!text) return;
+  const r = byId(rid);
+  if (!r) return;
+  if (!r.tasks) r.tasks = [];
+  r.tasks.push({ text, done: false });
+  save();
+  renderPanel(r);
+  renderRegister();
+  if (currentView === 'tasks') renderTasksView();
+  setTimeout(() => { const ni = document.getElementById('new-task-input'); if (ni) ni.focus(); }, 20);
+}
+
+// ═══════════════════════════════════════════════════════════
+// ADD RISK MODAL
+// ═══════════════════════════════════════════════════════════
+
+function buildTierPicker(type) {
+  return cfg.tiers.map(t => `
+    <div class="tier-option ${t.level === modalSelectedTier ? (type === 'threat' ? 'selected-threat' : 'selected-opp') : ''}"
+      onclick="selectModalTier(${t.level})">
+      <div class="tier-num ${type === 'threat' ? 'tier-num-threat' : 'tier-num-opp'}">${t.level}</div>
       <div class="tier-info">
-        <div class="tier-name">${t.name} <span style="color:var(--faint);font-weight:400;font-size:11px">· ${tierRange(t)}</span></div>
+        <div class="tier-name">${t.name} <span style="color:var(--faint); font-weight:400; font-size:11px">· ${tierRange(t)}</span></div>
         <div class="tier-desc">${t.desc}</div>
       </div>
     </div>`).join('');
 }
-function selectModalTier(level){
-  modalSelectedTier=level;
-  const type=document.getElementById('m-type').value;
-  document.querySelectorAll('#m-tier-picker .tier-option').forEach((el,i)=>{
-    el.classList.remove('selected-threat','selected-opp');
-    if(cfg.tiers[i].level===level)el.classList.add(type==='threat'?'selected-threat':'selected-opp');
+
+function selectModalTier(level) {
+  modalSelectedTier = level;
+  const type = document.getElementById('m-type').value;
+  document.querySelectorAll('#m-tier-picker .tier-option').forEach((el, i) => {
+    el.classList.remove('selected-threat', 'selected-opp');
+    if (cfg.tiers[i].level === level) el.classList.add(type === 'threat' ? 'selected-threat' : 'selected-opp');
   });
   updateModalEMV();
 }
-function updateModalEMV(){
-  const prob=parseInt(document.getElementById('m-prob').value)||50;
-  const type=document.getElementById('m-type').value;
-  const tier=tierByLevel(modalSelectedTier);
-  const e=Math.round((prob/100)*tier.mid);
-  const color=type==='threat'?'var(--danger)':'var(--upside)';
-  document.getElementById('m-emv-preview').innerHTML=
-    `<span style="color:var(--muted)">${type==='threat'?'Expected loss':'Expected gain'}: </span><strong style="color:${color};font-size:15px">${fmtMoney(e)}</strong><span style="color:var(--faint);font-size:12px"> = ${prob}% × ${fmtMoney(tier.mid)} (${tier.name} midpoint)</span>`;
-}
-function updateModalTiers(){
-  const type=document.getElementById('m-type').value;
-  document.getElementById('m-tier-label').textContent=type==='opportunity'?'Upside level':'Consequence level';
-  document.getElementById('m-tier-picker').innerHTML=buildTierPicker(type);
-  updateModalEMV();
-}
-function openAddModal(){
-  modalSelectedTier=3;
-  document.getElementById('m-name').value='';
-  document.getElementById('m-desc').value='';
-  document.getElementById('m-prob').value=50;
-  document.getElementById('m-prob-val').textContent='50%';
-  document.getElementById('m-owner').value='';
-  document.getElementById('m-status').value='open';
-  document.getElementById('m-type').value='threat';
-  updateModalTiers();
-  document.getElementById('add-modal').classList.add('show');
-  setTimeout(()=>document.getElementById('m-name').focus(),60);
-}
-function closeAddModal(){document.getElementById('add-modal').classList.remove('show');}
-function submitAddRisk(){
-  const name=document.getElementById('m-name').value.trim();
-  if(!name){document.getElementById('m-name').style.borderColor='var(--danger)';document.getElementById('m-name').focus();return;}
-  document.getElementById('m-name').style.borderColor='';
-  const r={
-    id:genId(),name,
-    type:document.getElementById('m-type').value,
-    category:document.getElementById('m-category').value,
-    description:document.getElementById('m-desc').value.trim(),
-    probability:parseInt(document.getElementById('m-prob').value),
-    impact:modalSelectedTier,
-    status:document.getElementById('m-status').value,
-    owner:document.getElementById('m-owner').value.trim(),
-    tasks:[],createdAt:new Date().toISOString()
-  };
-  risks.unshift(r);save();closeAddModal();renderRegister();
-  if(currentView==='matrix') renderMatrixBoth();
+
+function updateModalEMV() {
+  const prob  = parseInt(document.getElementById('m-prob').value) || 50;
+  const type  = document.getElementById('m-type').value;
+  const tier  = tierByLevel(modalSelectedTier);
+  const e     = Math.round((prob / 100) * tierMid(tier));
+  const color = type === 'threat' ? 'var(--danger)' : 'var(--upside)';
+  document.getElementById('m-emv-preview').innerHTML =
+    `<span style="color:var(--muted)">${type === 'threat' ? 'Expected loss' : 'Expected gain'}: </span>` +
+    `<strong style="color:${color}; font-size:15px">${fmtMoney(e)}</strong>` +
+    `<span style="color:var(--faint); font-size:12px"> = ${prob}% × ${fmtMoney(tierMid(tier))} (${tier.name} midpoint)</span>`;
 }
 
-// ── GUIDE & SETTINGS ──────────────────────────────────────────────────────
-function renderGuide(){
+function updateModalTiers() {
+  const type = document.getElementById('m-type').value;
+  document.getElementById('m-tier-label').textContent = type === 'opportunity' ? 'Upside level' : 'Consequence level';
+  document.getElementById('m-tier-picker').innerHTML  = buildTierPicker(type);
+  updateModalEMV();
+}
+
+function openAddModal() {
+  modalSelectedTier = 3;
+  document.getElementById('m-name').value         = '';
+  document.getElementById('m-desc').value         = '';
+  document.getElementById('m-prob').value         = 50;
+  document.getElementById('m-prob-val').textContent = '50%';
+  document.getElementById('m-owner').value        = '';
+  document.getElementById('m-status').value       = 'open';
+  document.getElementById('m-type').value         = 'threat';
+  updateModalTiers();
+  document.getElementById('add-modal').classList.add('show');
+  setTimeout(() => document.getElementById('m-name').focus(), 60);
+}
+
+function closeAddModal() {
+  document.getElementById('add-modal').classList.remove('show');
+}
+
+function submitAddRisk() {
+  const nameEl = document.getElementById('m-name');
+  const name   = nameEl.value.trim();
+  if (!name) {
+    nameEl.style.borderColor = 'var(--danger)';
+    nameEl.focus();
+    return;
+  }
+  nameEl.style.borderColor = '';
+
+  const r = {
+    id:          genId(),
+    name,
+    type:        document.getElementById('m-type').value,
+    category:    document.getElementById('m-category').value,
+    description: document.getElementById('m-desc').value.trim(),
+    probability: parseInt(document.getElementById('m-prob').value),
+    impact:      modalSelectedTier,
+    status:      document.getElementById('m-status').value,
+    owner:       document.getElementById('m-owner').value.trim(),
+    tasks:       [],
+    createdAt:   new Date().toISOString(),
+  };
+
+  risks.unshift(r);
+  save();
+  closeAddModal();
+  renderRegister();
+  if (currentView === 'matrix') renderMatrixBoth();
+}
+
+// ═══════════════════════════════════════════════════════════
+// GUIDE & SETTINGS
+// ═══════════════════════════════════════════════════════════
+
+function renderGuide() {
   renderCurrencyChips();
   renderTierEditTable();
   renderGuideTierPreview();
   renderExampleTable();
   renderStorageInfo();
-  // sync custom currency field
-  const knownSym=CURRENCIES.map(c=>c.sym);
-  const customEl=document.getElementById('custom-currency');
-  if(customEl) customEl.value=knownSym.includes(cfg.currency)?'':cfg.currency;
+  // Sync custom currency input field
+  const knownSymbols = CURRENCIES.map(c => c.sym);
+  const customEl = document.getElementById('custom-currency');
+  if (customEl) customEl.value = knownSymbols.includes(cfg.currency) ? '' : cfg.currency;
 }
 
-function renderCurrencyChips(){
-  const el=document.getElementById('currency-chips');if(!el)return;
-  el.innerHTML=CURRENCIES.map(c=>`
-    <button class="currency-chip ${cfg.currency===c.sym?'active':''}" onclick="setCurrency('${c.sym}')">${c.label}</button>
-  `).join('');
+function renderCurrencyChips() {
+  const el = document.getElementById('currency-chips');
+  if (!el) return;
+  el.innerHTML = CURRENCIES.map(c =>
+    `<button class="currency-chip ${cfg.currency === c.sym ? 'active' : ''}" onclick="setCurrency('${c.sym}')">${c.label}</button>`
+  ).join('');
 }
 
-function setCurrency(sym){
-  if(!sym||!sym.trim()) return;
-  cfg.currency=sym.trim();
+function setCurrency(sym) {
+  if (!sym || !sym.trim()) return;
+  cfg.currency = sym.trim();
   saveSettings();
   renderCurrencyChips();
   renderTierEditTable();
   renderGuideTierPreview();
   renderExampleTable();
-  // re-render all views that show money
-  if(currentView==='register') renderRegister();
-  if(currentView==='focus') renderFocus();
-  if(currentView==='tasks') renderTasksView();
-  updateStats();
-}
-function setCurrencyCustom(val){
-  if(!val.trim()) return;
-  cfg.currency=val.trim();
-  saveSettings();
-  // deactivate preset chips
-  document.querySelectorAll('.currency-chip').forEach(c=>c.classList.remove('active'));
-  renderTierEditTable();renderGuideTierPreview();renderExampleTable();
-  if(currentView==='register') renderRegister();
-  if(currentView==='focus') renderFocus();
+  if (currentView === 'register') renderRegister();
+  if (currentView === 'focus')    renderFocus();
+  if (currentView === 'tasks')    renderTasksView();
   updateStats();
 }
 
-function renderTierEditTable(){
-  const el=document.getElementById('tier-edit-table');if(!el)return;
-  el.innerHTML=`<thead><tr>
-    <th>Level</th><th>Name</th><th>Lower bound</th><th>Upper bound</th><th>Midpoint *</th><th>Description</th>
-  </tr></thead><tbody>
-  ${cfg.tiers.map(t=>{
-    const mid=tierMid(t);
-    const loDisabled=t.level===1?'disabled':''
-    const hiDisabled=t.level===5?'':'';
+function setCurrencyCustom(val) {
+  if (!val.trim()) return;
+  cfg.currency = val.trim();
+  saveSettings();
+  document.querySelectorAll('.currency-chip').forEach(c => c.classList.remove('active'));
+  renderTierEditTable();
+  renderGuideTierPreview();
+  renderExampleTable();
+  if (currentView === 'register') renderRegister();
+  if (currentView === 'focus')    renderFocus();
+  updateStats();
+}
+
+function renderTierEditTable() {
+  const el = document.getElementById('tier-edit-table');
+  if (!el) return;
+
+  const rows = cfg.tiers.map(t => {
+    const mid      = tierMid(t);
+    const col      = t.level <= 2 ? 'var(--success)' : t.level === 3 ? 'var(--warn)' : 'var(--danger)';
+    const loInput  = t.level === 1
+      ? '<span style="color:var(--faint)">—</span>'
+      : `<input type="number" value="${t.lo}" min="0" step="1000" onchange="updateTierBound(${t.level}, 'lo', +this.value)">`;
+    const hiInput  = `<input type="number" value="${t.hi}" min="0"
+      step="${t.level === 5 ? 100000 : 1000}"
+      onchange="updateTierBound(${t.level}, 'hi', +this.value)">`;
     return `<tr>
-      <td style="font-family:var(--serif);font-weight:600;font-size:16px;color:${t.level<=2?'var(--success)':t.level===3?'var(--warn)':'var(--danger)'}">${t.level}</td>
+      <td style="font-family:var(--serif); font-weight:600; font-size:16px; color:${col}">${t.level}</td>
       <td style="font-weight:500">${t.name}</td>
-      <td>${t.level===1?'<span style="color:var(--faint)">—</span>':`<input type="number" value="${t.lo}" min="0" step="1000" onchange="updateTierBound(${t.level},'lo',+this.value)">`}</td>
-      <td>${t.level===5?`<input type="number" value="${t.hi}" min="0" step="100000" onchange="updateTierBound(${t.level},'hi',+this.value)">`:`<input type="number" value="${t.hi}" min="0" step="1000" onchange="updateTierBound(${t.level},'hi',+this.value)">`}</td>
-      <td><span class="tier-midpoint" style="color:${t.level<=2?'var(--success)':t.level===3?'var(--warn)':'var(--danger)'}">${fmtMoney(mid)}</span></td>
-      <td style="font-size:12px;color:var(--muted);font-style:italic">${t.desc}</td>
+      <td>${loInput}</td>
+      <td>${hiInput}</td>
+      <td><span class="tier-midpoint" style="color:${col}">${fmtMoney(mid)}</span></td>
+      <td style="font-size:12px; color:var(--muted); font-style:italic">${t.desc}</td>
     </tr>`;
-  }).join('')}
-  </tbody>`;
+  }).join('');
+
+  el.innerHTML = `
+    <thead>
+      <tr>
+        <th>Level</th><th>Name</th><th>Lower bound</th><th>Upper bound</th><th>Midpoint *</th><th>Description</th>
+      </tr>
+    </thead>
+    <tbody>${rows}</tbody>`;
 }
 
-function updateTierBound(level,bound,val){
-  const t=cfg.tiers.find(t=>t.level===level);if(!t)return;
-  t[bound]=val;
-  // cascade: hi of level N becomes lo of level N+1
-  if(bound==='hi'&&level<5){
-    const next=cfg.tiers.find(t=>t.level===level+1);
-    if(next) next.lo=val;
+function updateTierBound(level, bound, val) {
+  const t = cfg.tiers.find(t => t.level === level);
+  if (!t) return;
+  t[bound] = val;
+
+  // Cascade: the upper bound of tier N becomes the lower bound of tier N+1
+  if (bound === 'hi' && level < 5) {
+    const next = cfg.tiers.find(t => t.level === level + 1);
+    if (next) next.lo = val;
   }
-  if(bound==='lo'&&level>1){
-    const prev=cfg.tiers.find(t=>t.level===level-1);
-    if(prev) prev.hi=val;
+  if (bound === 'lo' && level > 1) {
+    const prev = cfg.tiers.find(t => t.level === level - 1);
+    if (prev) prev.hi = val;
   }
+
   saveSettings();
-  renderTierEditTable();renderGuideTierPreview();renderExampleTable();
-  if(currentView==='register') renderRegister();
+  renderTierEditTable();
+  renderGuideTierPreview();
+  renderExampleTable();
+  if (currentView === 'register') renderRegister();
   updateStats();
 }
 
-function renderGuideTierPreview(){
-  const el=document.getElementById('guide-tier-preview');if(!el)return;
-  el.innerHTML=`<thead><tr>
-    <th>Level</th><th>Name</th><th>Range</th><th>Midpoint (used in EMV)</th><th>Description</th>
-  </tr></thead><tbody>
-  ${cfg.tiers.map(t=>{
-    const col=t.level<=2?'var(--success)':t.level===3?'var(--warn)':'var(--danger)';
+function renderGuideTierPreview() {
+  const el = document.getElementById('guide-tier-preview');
+  if (!el) return;
+
+  const rows = cfg.tiers.map(t => {
+    const col = t.level <= 2 ? 'var(--success)' : t.level === 3 ? 'var(--warn)' : 'var(--danger)';
     return `<tr>
-      <td style="font-family:var(--serif);font-weight:600;font-size:15px;color:${col}">${t.level}</td>
+      <td style="font-family:var(--serif); font-weight:600; font-size:15px; color:${col}">${t.level}</td>
       <td style="font-weight:500">${t.name}</td>
       <td style="color:var(--muted)">${tierRange(t)}</td>
-      <td style="font-weight:600;color:${col};font-family:var(--serif)">${fmtMoney(tierMid(t))}</td>
-      <td style="font-size:12px;color:var(--faint);font-style:italic">${t.desc}</td>
+      <td style="font-weight:600; color:${col}; font-family:var(--serif)">${fmtMoney(tierMid(t))}</td>
+      <td style="font-size:12px; color:var(--faint); font-style:italic">${t.desc}</td>
     </tr>`;
-  }).join('')}</tbody>`;
+  }).join('');
+
+  el.innerHTML = `
+    <thead>
+      <tr>
+        <th>Level</th><th>Name</th><th>Range</th><th>Midpoint (used in EMV)</th><th>Description</th>
+      </tr>
+    </thead>
+    <tbody>${rows}</tbody>`;
 }
 
-function renderExampleTable(){
-  // Example: 80% × level2 mid vs 10% × level4 mid
-  const t2=tierByLevel(2),t4=tierByLevel(4);
-  const e1=Math.round(0.8*tierMid(t2)), e2=Math.round(0.10*tierMid(t4));
-  const el1=document.getElementById('eg-c1');if(el1) el1.textContent=t2.name+' ('+tierRange(t2)+')';
-  const el2=document.getElementById('eg-c2');if(el2) el2.textContent=t4.name+' ('+tierRange(t4)+')';
-  const ee1=document.getElementById('eg-e1');if(ee1) ee1.textContent=fmtMoney(e1);
-  const ee2=document.getElementById('eg-e2');if(ee2) ee2.textContent=fmtMoney(e2);
+function renderExampleTable() {
+  const t2 = tierByLevel(2), t4 = tierByLevel(4);
+  const e1 = Math.round(0.8  * tierMid(t2));
+  const e2 = Math.round(0.10 * tierMid(t4));
+  const el1 = document.getElementById('eg-c1'); if (el1) el1.textContent = t2.name + ' (' + tierRange(t2) + ')';
+  const el2 = document.getElementById('eg-c2'); if (el2) el2.textContent = t4.name + ' (' + tierRange(t4) + ')';
+  const ee1 = document.getElementById('eg-e1'); if (ee1) ee1.textContent = fmtMoney(e1);
+  const ee2 = document.getElementById('eg-e2'); if (ee2) ee2.textContent = fmtMoney(e2);
 }
 
-function renderStorageInfo(){
-  const el=document.getElementById('storage-info');if(!el)return;
-  const riskCount=risks.length;
-  const taskCount=risks.reduce((n,r)=>n+(r.tasks||[]).length,0);
-  const bytes=new Blob([JSON.stringify(risks)]).size;
-  const kb=(bytes/1024).toFixed(1);
-  el.textContent=`Currently stored: ${riskCount} risk${riskCount!==1?'s':''}, ${taskCount} task${taskCount!==1?'s':''} · approx. ${kb} KB used`;
+function renderStorageInfo() {
+  const el = document.getElementById('storage-info');
+  if (!el) return;
+  const riskCount = risks.length;
+  const taskCount = risks.reduce((n, r) => n + (r.tasks || []).length, 0);
+  const bytes     = new Blob([JSON.stringify({ risks, idCounter })]).size;
+  const kb        = (bytes / 1024).toFixed(1);
+  el.textContent  = `Currently stored: ${riskCount} risk${riskCount !== 1 ? 's' : ''}, ${taskCount} task${taskCount !== 1 ? 's' : ''} · approx. ${kb} KB used`;
 }
 
-// ── EXPORT / IMPORT / CLEAR ───────────────────────────────────────────────
-function exportData(){
-  const payload={version:2,exportedAt:new Date().toISOString(),currency:cfg.currency,tiers:cfg.tiers,risks};
-  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;
-  const d=new Date();
-  a.download=`risk-register-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+// ═══════════════════════════════════════════════════════════
+// EXPORT / IMPORT / CLEAR
+// ═══════════════════════════════════════════════════════════
+
+function exportData() {
+  const payload = { version: 3, exportedAt: new Date().toISOString(), currency: cfg.currency, tiers: cfg.tiers, idCounter, risks };
+  const blob    = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url     = URL.createObjectURL(blob);
+  const a       = document.createElement('a');
+  a.href        = url;
+  const d       = new Date();
+  a.download    = `risk-register-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }
 
-function importData(input){
-  const file=input.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=e=>{
-    try{
-      const data=JSON.parse(e.target.result);
-      if(!data.risks||!Array.isArray(data.risks)) throw new Error('Invalid format');
-      if(!confirm(`Import ${data.risks.length} risks from "${file.name}"? This will replace all current data.`)){input.value='';return;}
-      risks=data.risks;
-      if(data.currency) cfg.currency=data.currency;
-      if(data.tiers&&data.tiers.length===5) cfg.tiers=data.tiers;
-      save();saveSettings();
-      renderRegister();updateStats();
-      if(currentView==='guide') renderGuide();
+function importData(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.risks || !Array.isArray(data.risks)) throw new Error('Invalid format');
+      if (!confirm(`Import ${data.risks.length} risks from "${file.name}"? This will replace all current data.`)) {
+        input.value = '';
+        return;
+      }
+      risks     = data.risks;
+      idCounter = data.idCounter || deriveCounter(risks);
+      if (data.currency) cfg.currency = data.currency;
+      if (data.tiers && data.tiers.length === 5) cfg.tiers = data.tiers;
+      save();
+      saveSettings();
+      renderRegister();
+      updateStats();
+      if (currentView === 'guide') renderGuide();
       alert(`Imported ${risks.length} risks successfully.`);
-    }catch(err){
-      alert('Could not import: '+err.message);
+    } catch (err) {
+      alert('Could not import: ' + err.message);
     }
-    input.value='';
+    input.value = '';
   };
   reader.readAsText(file);
 }
 
-function clearAllData(){
-  if(!confirm('Delete ALL risks and tasks permanently? This cannot be undone.\n\nExport your data first if you want a backup.')) return;
-  risks=[];
-  localStorage.removeItem(KEY);
-  renderRegister();updateStats();
-  if(currentView==='guide') renderStorageInfo();
+function clearAllData() {
+  if (!confirm('Delete ALL risks and tasks permanently? This cannot be undone.\n\nExport your data first if you want a backup.')) return;
+  risks     = [];
+  idCounter = 0;
+  localStorage.removeItem(DATA_KEY);
+  renderRegister();
+  updateStats();
+  if (currentView === 'guide') renderStorageInfo();
   alert('All data cleared.');
 }
 
+// ═══════════════════════════════════════════════════════════
+// SIDEBAR STATS
+// ═══════════════════════════════════════════════════════════
 
-function updateStats(){
-  const el=document.getElementById('sidebar-stats');if(!el)return;
-  const tEMV=risks.filter(r=>r.type==='threat'&&r.status!=='closed').reduce((s,r)=>s+emv(r),0);
-  const oEMV=risks.filter(r=>r.type==='opportunity'&&r.status!=='closed').reduce((s,r)=>s+emv(r),0);
-  const tasks=risks.reduce((n,r)=>n+(r.tasks||[]).length,0);
-  const done=risks.reduce((n,r)=>n+(r.tasks||[]).filter(t=>t.done).length,0);
-  el.innerHTML=`
+function updateStats() {
+  const el = document.getElementById('sidebar-stats');
+  if (!el) return;
+
+  const tEMV  = risks.filter(r => r.type === 'threat'      && r.status !== 'closed').reduce((s, r) => s + emv(r), 0);
+  const oEMV  = risks.filter(r => r.type === 'opportunity' && r.status !== 'closed').reduce((s, r) => s + emv(r), 0);
+  const tasks = risks.reduce((n, r) => n + (r.tasks || []).length, 0);
+  const done  = risks.reduce((n, r) => n + (r.tasks || []).filter(t => t.done).length, 0);
+
+  el.innerHTML = `
     <div class="s-stat"><span class="s-stat-l">Total risks</span><span class="s-stat-v">${risks.length}</span></div>
     <div class="s-stat"><span class="s-stat-l" style="color:var(--danger)">⚠ Threat EMV</span><span class="s-stat-v" style="color:var(--danger)">${fmtMoney(tEMV)}</span></div>
     <div class="s-stat"><span class="s-stat-l" style="color:var(--upside)">◆ Opp. EMV</span><span class="s-stat-v" style="color:var(--upside)">${fmtMoney(oEMV)}</span></div>
-    <div class="s-stat"><span class="s-stat-l" style="color:var(--warn)">● Open</span><span class="s-stat-v" style="color:var(--warn)">${risks.filter(r=>r.status==='open').length}</span></div>
-    <div class="s-stat"><span class="s-stat-l">Tasks</span><span class="s-stat-v">${done}/${tasks}</span></div>
-  `;
+    <div class="s-stat"><span class="s-stat-l" style="color:var(--warn)">● Open</span><span class="s-stat-v" style="color:var(--warn)">${risks.filter(r => r.status === 'open').length}</span></div>
+    <div class="s-stat"><span class="s-stat-l">Tasks</span><span class="s-stat-v">${done}/${tasks}</span></div>`;
+
   updateFocusBadge();
 }
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();closeAddModal();}});
+// ═══════════════════════════════════════════════════════════
+// INITIALISATION
+// ═══════════════════════════════════════════════════════════
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closePanel(); closeAddModal(); }
+});
+
 loadSettings();
 load();
 renderRegister();
