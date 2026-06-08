@@ -6,6 +6,8 @@ A self-contained HTML risk register with EMV-based prioritisation, mitigation tr
 
 A single HTML file you can open in any browser and use immediately. All data is saved automatically in your browser's local storage. Designed for project managers who want a structured, lightweight tool without a SaaS subscription or a backend.
 
+![Screenshot](screenshot.png)
+
 ## Features
 
 **Register**
